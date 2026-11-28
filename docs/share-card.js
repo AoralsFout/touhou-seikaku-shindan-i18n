@@ -39,7 +39,9 @@
     const [main, soft] = colors[group];
     const family = getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim();
     const font = (size, weight = 600) => weight + ' ' + size + 'px ' + family;
-    await document.fonts.load(font(52, 700), character.name);
+    const fontText = [character.name, character.catch, ...character.traits, ...Object.values(labels),
+      detailed ? character.desc : ''].join(' ');
+    await Promise.all([document.fonts.load(font(52, 700), fontText), document.fonts.load(font(24), fontText)]);
 
     const rect = (x, y, w, h, radius, color) => {
       ctx.fillStyle = color;

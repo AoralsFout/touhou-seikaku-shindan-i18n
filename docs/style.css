@@ -43,12 +43,13 @@
 .g-SP { --g: var(--sp); --g-soft: var(--sp-soft); }
 
 :root:lang(zh-Hans) {
-  --font-display: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-display: "975 Yuan SC", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
   --font-body: var(--font-display);
 }
 :root:lang(en) {
-  --font-display: system-ui, sans-serif;
-  --font-body: system-ui, sans-serif;
+  --font-display: "Zen Maru Gothic", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  font-size-adjust: from-font;
 }
 
 * { box-sizing: border-box; }

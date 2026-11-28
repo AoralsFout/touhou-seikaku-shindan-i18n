@@ -16,13 +16,13 @@
 node tools/serve.mjs 4173
 ```
 
-## 中英文本地化样稿
+## 多语言版本
 
-日本語、简体中文和 English 分别位于站点根目录、`/zh/` 和 `/en/`。启动本地服务器后可访问 [简中样稿](http://localhost:4173/zh/) 和 [英文样稿](http://localhost:4173/en/)，也可以直接打开 `docs/zh/index.html` 或 `docs/en/index.html` 做题。网站上的语言切换会保留答题进度和结果。
+日本語、简体中文和 English 分别位于站点根目录、`/zh/` 和 `/en/`。启动本地服务器后可访问 [简体中文版](http://localhost:4173/zh/) 和 [英文版](http://localhost:4173/en/)，也可以直接打开 `docs/zh/index.html` 或 `docs/en/index.html` 做题。网站上的语言切换会保留答题进度和结果。
 
-样稿覆盖界面、全部 36 道题和 10 位角色的完整资料。图鉴仍包含全部 137 位角色，未完成的角色资料和作品名显示日文。界面文案在 `tools/i18n/messages.mjs`，题目、角色和作品译文在 `tools/i18n/content.mjs`。
+中英文覆盖界面、全部 36 道题、137 位角色的完整资料和 42 部登场作品。界面文案在 `tools/i18n/messages.mjs`，题目、角色和作品译文在 `tools/i18n/content.mjs` 和 `tools/i18n/profiles.mjs`。
 
-首次生成前运行 `npm install`。修改后运行 `npm run build`，重新生成 `docs/` 下的三语言入口、语言数据、分享页和无字预览图。用 `TOHO_SITE_URL` 指定发布基址，GitHub Pages 的项目站点需包含仓库路径。翻译齐全后使用 `npm run build -- --release`，构建会检查完整性，再生成可索引的语言入口。
+首次生成前运行 `npm install`。修改后运行 `npm run build`，重新生成 `docs/` 下的三语言入口、语言数据、分享页和无字预览图。用 `TOHO_SITE_URL` 指定发布基址，GitHub Pages 的项目站点需包含仓库路径。发布前可运行 `npm run build -- --release`，构建遇到缺少的译文时会停止。
 
 ## 测试原理
 
@@ -76,7 +76,7 @@ node tools/serve.mjs 4173
 
 姓和名分开标注的假名读音保存在 `tools/ruby.json`，格式为 `[["博麗","はくれい"],["霊夢","れいむ"]]`。无需标注读音的部分填 `null`。
 
-Zen Maru Gothic 字体由 `docs/fonts/` 直接提供，无需连接 Google Fonts。运行 `node tools/serve.mjs 4173` 后，可访问 [本地文本检查页](http://localhost:4173/tools/review.html)。这个页面仅供内部使用。
+简中使用 975 圆体，日文和英文使用 Zen Maru Gothic。字体由 `docs/fonts/` 直接提供。简中字体为上游 26.07.26 版的两个 WOFF2 子集，可用 `tools/subset-zh-font.mjs` 按当前译文重新生成。运行 `node tools/serve.mjs 4173` 后，可访问 [本地文本检查页](http://localhost:4173/tools/review.html)。这个页面仅供内部使用。
 
 ## 访问统计（GoatCounter）
 
@@ -91,5 +91,6 @@ fork 默认关闭访问统计及角色命中率展示。构建时可通过 `TOHO
 - 角色插画的版权归粗茶所有，不在本仓库许可证的授权范围内。请勿擅自转载或再分发。
 - 角色介绍和判定数据专为本站编写，属于遵循东方 Project 二次创作指南的同人作品。
 - `docs/fonts/` 中的 Zen Maru Gothic 字体按照 SIL Open Font License 1.1 分发。
+- 975 圆体按照 SIL Open Font License 1.1 分发，授权原文见 [OFL.txt](./docs/fonts/975-yuan/OFL.txt)。
 
 作者 [@nishikawa_huton](https://x.com/nishikawa_huton)

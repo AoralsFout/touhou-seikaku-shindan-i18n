@@ -16,13 +16,13 @@
 node tools/serve.mjs 4173
 ```
 
-## 多言語プレビュー
+## 多言語版
 
 日本語版は従来のトップ、簡体字中国語版は `/zh/`、英語版は `/en/` です。中国語版と英語版は `docs/zh/index.html` と `docs/en/index.html` からも遊べます。サイト上で言語を切り替えても、回答の途中経過と結果を引き継げます。
 
-プレビューでは画面、全36問、10人分のキャラクター紹介を翻訳しています。図鑑には全137人が掲載され、未翻訳の紹介や作品名には日本語を表示します。画面の文言は `tools/i18n/messages.mjs`、設問・キャラクター・作品の翻訳は `tools/i18n/content.mjs` にあります。
+中国語版と英語版では、画面、全36問、全137人のキャラクター紹介と42件の登場作品名を翻訳しています。画面の文言は `tools/i18n/messages.mjs`、設問・キャラクター・作品の翻訳は `tools/i18n/content.mjs` と `tools/i18n/profiles.mjs` にあります。
 
-初回は `npm install` を実行してください。`npm run build` で `docs/` のページ、言語データ、共有ページと画像を再生成します。公開先を変更する場合は、プロジェクトのパスを含む URL を `TOHO_SITE_URL` に指定してください。翻訳が揃ったら `npm run build -- --release` で網羅性を確認して公開用ページを生成できます。
+初回は `npm install` を実行してください。`npm run build` で `docs/` のページ、言語データ、共有ページと画像を再生成します。公開先を変更する場合は、プロジェクトのパスを含む URL を `TOHO_SITE_URL` に指定してください。公開前に `npm run build -- --release` を実行すると、未翻訳の項目があればビルドが停止します。
 
 ## 仕組み
 
@@ -76,7 +76,7 @@ CSS/JS のキャッシュ用のバージョン値は内容に応じて生成し�
 
 姓と名で分けたふりがなは `tools/ruby.json` にあります(`[["博麗","はくれい"],["霊夢","れいむ"]]` の形。読みのない部分は `null`)。
 
-フォント(Zen Maru Gothic)は Google Fonts に接続せず `docs/fonts/` から配信しています。内部用のテキストチェックページは `node tools/serve.mjs 4173` のあと http://localhost:4173/tools/review.html で開けます(公開サイトには含まれません)。
+日本語版と英語版の Zen Maru Gothic、簡体字中国語版の 975 圆体は `docs/fonts/` から配信しています。中国語フォントの WOFF2 サブセットは、上流の 26.07.26 版をもとに `tools/subset-zh-font.mjs` で生成できます。内部用のテキストチェックページは `node tools/serve.mjs 4173` のあと http://localhost:4173/tools/review.html で開けます(公開サイトには含まれません)。
 
 ## 解析(GoatCounter)
 
@@ -88,5 +88,6 @@ CSS/JS のキャッシュ用のバージョン値は内容に応じて生成し�
 - キャラクターイラストの著作権は粗茶さんにあり、このリポジトリのライセンスには含まれません。無断での転載・再配布はしないでください。
 - キャラクターの紹介文・判定データは本サイト用に書き起こしたもので、東方Projectの二次創作ガイドラインの範囲内で作った二次創作物です。
 - Zen Maru Gothic は SIL Open Font License 1.1 で配布されているフォントです(docs/fonts/)。
+- 975 圆体も SIL Open Font License 1.1 に従って配布しています。[OFL.txt](./docs/fonts/975-yuan/OFL.txt)
 
 作者: [@nishikawa_huton](https://x.com/nishikawa_huton)

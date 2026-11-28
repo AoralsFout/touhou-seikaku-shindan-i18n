@@ -21,7 +21,7 @@ export const messages = {
   preview: ['', '本地化样稿。未翻译的角色资料和作品名暂时显示日文。', 'Localization preview. Character profiles and work titles that are still being translated appear in Japanese.'],
   homeTitle: ['あなたは幻想郷の誰に似てる？', '你像幻想乡的谁？', 'Who are you in Gensokyo?'],
   homeIntro: ['{questions}の質問に答えると、あなたの性格を16タイプ×4つのサブ軸に絞り込んで診断。{count}人の東方キャラクターの中から一番近いのは誰かを導き出します。', '回答 {questions} 道题，测出你的 16 型性格和 4 个辅助维度，再从 {count} 位东方角色中找到最像你的那一位。', 'Answer {questions} questions to discover your personality type and four additional traits. Then see which of {count} Touhou characters is closest to you.'],
-  homeUpdate: ['11/28 更新(v1.1.3): 判定を調整しました。「ややそう思う」中心の回答でも同じタイプの中で一部のキャラに偏りにくくし、一致度がいちばん高いキャラが出るようにしています。前に出た結果と変わることがあります。', '', ''],
+  homeUpdate: ['11/28 更新(v1.1.3): 判定を調整しました。「ややそう思う」中心の回答でも同じタイプの中で一部のキャラに偏りにくくし、一致度がいちばん高いキャラが出るようにしています。前に出た結果と変わることがあります。', '11 月 28 日更新（v1.1.3）。已调整判定：以「比较同意」为主的答案也会在同类型中匹配得更均衡，结果会选出相似度最高的角色。过去的结果可能会有变化。', 'November 28 update (v1.1.3). We adjusted matching so that answers leaning toward “Somewhat agree” are less likely to cluster around a few characters in the same type. The quiz now picks the closest match. Your previous result might change.'],
   restart: ['最初からはじめる', '从头开始', 'Start over'],
   start: ['診断をはじめる', '开始测试', 'Start the quiz'],
   resume: ['続きから', '继续答题', 'Resume quiz'],

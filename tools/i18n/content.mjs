@@ -1,5 +1,7 @@
+import { profiles } from './profiles.mjs';
+
 // Simplified Chinese and English copy, keyed by the original data's identities.
-// The Japanese game data remains the source for scoring and untranslated profiles.
+// The Japanese game data remains the source for scoring.
 export const questions = {
   q01: ['听说神社有宴会，即使没人邀请我，我也会想去。', 'If I hear there’s a feast at the shrine, I want to go even if I wasn’t invited.'],
   q02: ['我喜欢想象「要是……会怎样」。', 'I like imagining “what if” scenarios.'],
@@ -99,6 +101,35 @@ export const works = {
   東方剛欲異聞: ['东方刚欲异闻', 'Sunken Fossil World'],
   東方儚月抄: ['东方儚月抄', 'Silent Sinner in Blue'],
   東方紺珠伝: ['东方绀珠传', 'Legacy of Lunatic Kingdom'],
+  東方文花帖: ['东方文花帖', 'Shoot the Bullet'],
+  東方獣王園: ['东方兽王园', 'Unfinished Dream of All Living Ghost'],
+  蓮台野夜行: ['莲台野夜行', 'Ghostly Field Club'],
+  夢違科学世紀: ['梦违科学世纪', 'Changeability of Strange Dream'],
+  卯酉東海道: ['卯酉东海道', 'Retrospective 53 minutes'],
+  大空魔術: ['大空魔术', 'Magical Astronomy'],
+  東方香霖堂: ['东方香霖堂', 'Curiosities of Lotus Asia'],
+  東方茨歌仙: ['东方茨歌仙', 'Wild and Horned Hermit'],
+  東方深秘録: ['东方深秘录', 'Urban Legend in Limbo'],
+  東方憑依華: ['东方凭依华', 'Antinomy of Common Flowers'],
+  東方風神録: ['东方风神录', 'Mountain of Faith'],
+  東方心綺楼: ['东方心绮楼', 'Hopeless Masquerade'],
+  東方求聞史紀: ['东方求闻史纪', 'Perfect Memento in Strict Sense'],
+  東方求聞口授: ['东方求闻口授', 'Symposium of Post-mysticism'],
+  東方鈴奈庵: ['东方铃奈庵', 'Forbidden Scrollery'],
+  東方錦上京: ['东方锦上京', 'Fossilized Wonders'],
+  ダブルスポイラー: ['东方文花帖 DS', 'Double Spoiler'],
+  東方地霊殿: ['东方地灵殿', 'Subterranean Animism'],
+  東方星蓮船: ['东方星莲船', 'Undefined Fantastic Object'],
+  東方神霊廟: ['东方神灵庙', 'Ten Desires'],
+  東方智霊奇伝: ['东方智灵奇传', 'Foul Detective Satori'],
+  弾幕アマノジャク: ['弹幕天邪鬼', 'Impossible Spell Card'],
+  東方文果真報: ['东方文果真报', 'Alternative Facts in Eastern Utopia'],
+  東方鬼形獣: ['东方鬼形兽', 'Wily Beast and Weakest Creature'],
+  東方輝針城: ['东方辉针城', 'Double Dealing Character'],
+  秘封ナイトメアダイアリー: ['秘封噩梦日记', 'Violet Detector'],
+  バレットフィリア達の闇市場: ['弹幕狂们的黑市', '100th Black Market'],
+  東方酔蝶華: ['东方醉蝶华', 'Lotus Eaters, Drunk and Sober'],
+  東方虹龍洞: ['东方虹龙洞', 'Unconnected Marketeers'],
 };
 
 // Display name, tagline, traits, and profile. The build never overlays scores or links.
@@ -143,4 +174,5 @@ export const characters = {
     ['铃仙·优昙华院·因幡', '胆小却一直努力的月兔', ['诚恳', '容易得意', '胆小', '敢于行动'], '这只月兔开朗又好奇，事情一顺利就容易得意忘形。她本性诚恳善良，哪怕杂事堆成山，嘴上抱怨也会一件件做完。惊慌时她会逃跑，一旦拿定主意，却又可能没等上头同意就冲出去。交手时她会变得强势，也常把不满憋在心里。她正一点一点成长。'],
     ['Reisen Udongein Inaba', 'A timid moon rabbit who keeps trying', ['Earnest', 'Gets carried away', 'Timid', 'Quick to act'], 'This cheerful, curious moon rabbit gets carried away as soon as things go well. She is kind and sincere, and works through a mountain of chores even when she grumbles. Fear can send her running, yet once she gets an idea she sometimes acts before asking permission. She grows bolder in a fight, keeps many frustrations to herself, and is slowly coming into her own.'],
   ],
+  ...profiles,
 };

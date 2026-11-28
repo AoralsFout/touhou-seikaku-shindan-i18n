@@ -18,5 +18,18 @@ h1{font-size:28px;margin:0 0 8px}p{margin:0 0 20px}a{display:inline-block;margin
   <p>リンクが古いか、アドレスが違っているようです。</p>
   <nav aria-label="言語"><a href="https://aoralsfout.github.io/touhou-seikaku-shindan-i18n/" lang="ja">日本語</a> <a href="https://aoralsfout.github.io/touhou-seikaku-shindan-i18n/zh/" lang="zh-Hans">简体中文</a> <a href="https://aoralsfout.github.io/touhou-seikaku-shindan-i18n/en/" lang="en">English</a></nav>
 </main>
+<script>
+(() => {
+  const base = "/touhou-seikaku-shindan-i18n/";
+  const url = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname.slice(1);
+  const copy = [{"dir":"zh/","lang":"zh-Hans","title":"幻想乡里没有这个页面 ― 东方角色性格测试","heading":"幻想乡里没有这个页面","body":"链接可能已过期，或者地址有误。","nav":"语言"},{"dir":"en/","lang":"en","title":"That page is nowhere in Gensokyo ― Touhou Character Personality Quiz","heading":"That page is nowhere in Gensokyo","body":"The link may be out of date or the address may be incorrect.","nav":"Language"}].find(({ dir }) => url.startsWith(dir));
+  if (!copy) return;
+  document.documentElement.lang = copy.lang;
+  document.title = copy.title;
+  document.querySelector('h1').textContent = copy.heading;
+  document.querySelector('main > p').textContent = copy.body;
+  document.querySelector('nav').setAttribute('aria-label', copy.nav);
+})();
+</script>
 </body>
 </html>

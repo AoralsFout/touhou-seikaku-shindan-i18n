@@ -26,7 +26,7 @@ const site = {
   analytics: process.env.TOHO_GOATCOUNTER_SITE || '',
   statsPath: process.env.TOHO_STATS_PATH || '',
 };
-const release = process.argv.includes('--release');
+const strictRelease = process.argv.includes('--release');
 const languages = [
   { dir: '', lang: 'ja', label: '日本語' },
   { dir: 'zh/', lang: 'zh-Hans', label: '简体中文' },
@@ -34,7 +34,7 @@ const languages = [
 ];
 const rows = (table, pick) => Object.fromEntries(Object.entries(table).map(([key, values]) => [key, pick(values)]));
 const vars = { questions: logic.QUESTIONS.length, quick: logic.QUICK_COUNT, count: chars.length };
-const staticAssets = ['style.css', 'logic.js', 'data.js', 'app.js', 'share-card.js'];
+const staticAssets = ['style.css', 'logic.js', 'data.js', 'app.js', 'share-card.js', 'fonts/975-yuan/975-yuan.css'];
 const assetHash = createHash('sha256');
 for (const asset of staticAssets) {
   assetHash.update(fs.readFileSync(path.join(docs, asset), 'utf8').replace(/\r\n/g, '\n'));
@@ -83,12 +83,14 @@ for (const [label, table, valid] of [
 const charIds = chars.map(c => c.id);
 const workKeys = [...new Set(chars.flatMap(c => c.works))];
 for (const [table, keys, label] of [[content.characters, charIds, 'characters'], [content.works, workKeys, 'works']]) {
-  if (release) requireKeys(table, keys, label);
+  if (strictRelease) requireKeys(table, keys, label);
   const unknown = Object.keys(table).filter(key => !keys.includes(key));
   if (unknown.length) throw new Error('Unknown ' + label + ': ' + unknown.join(', '));
 }
 if (process.exitCode) throw new Error('Character source validation failed.');
 
+const release = charIds.every(id => Object.hasOwn(content.characters, id)) &&
+  workKeys.every(key => Object.hasOwn(content.works, key));
 const options = { vars, version, languages, release, site };
 for (const [index, language] of languages.entries()) {
   const pick = values => values[index - 1];
@@ -139,7 +141,7 @@ for (const [index, language] of languages.entries()) {
 }
 
 const jp = rows(messages, values => values[0]);
-fs.writeFileSync(path.join(docs, '404.html'), notFoundPage(site, languages, jp));
+fs.writeFileSync(path.join(docs, '404.html'), notFoundPage(site, languages, messages));
 const visibleLanguages = release ? languages : languages.slice(0, 1);
 fs.writeFileSync(path.join(docs, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -174,4 +176,5 @@ fs.writeFileSync(path.join(docs, 'img/og/og-data.json'), JSON.stringify({ site: 
 await buildPreviews(docs, ogChars);
 console.log('Generated ' + languages.length + ' language entries, ' + (languages.length * chars.length * 2) +
   ' share pages and ' + (chars.length + 1) + ' neutral preview images.');
-if (!release) console.log('Sample profiles: ' + Object.keys(content.characters).length + '/' + chars.length + ' per translated language.');
+console.log('Localized ' + Object.keys(content.characters).length + '/' + chars.length + ' profiles and ' +
+  Object.keys(content.works).length + '/' + workKeys.length + ' works per translated language.');
