@@ -568,3 +568,15 @@ button.note.update:hover .update-more { text-decoration: underline; }
 
 .match .spread { font-size: 11px; color: var(--ink-2); margin-left: 6px; font-weight: 500; }
 
+
+/* ---- 言語ごとの書体と言語切り替え ---- */
+html[lang="ko"] { --font-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+html[lang="zh-Hans"] { --font-display: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+html[lang="zh-Hant"] { --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+html[lang="en"] { --font-body: "Zen Maru Gothic", system-ui, sans-serif; }
+
+/* 右上の言語切り替え */
+.lang-select { margin-left: 8px; padding: 6px 28px 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2); font: 600 13px var(--font-body); appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235d6482' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; cursor: pointer; max-width: 9em; }
+.lang-select:hover { color: var(--ink); }
+/* トップの下(しくみの後)の更新のお知らせ */
+.updates-home { max-width: 880px; margin: 28px auto 0; padding: 14px 16px; border-top: 1px dashed var(--line); }

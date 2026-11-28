@@ -4,17 +4,20 @@
 #   img/og/site.jpg       1200x630  top page card
 # Run after: node tools/build-share.mjs
 # Keep this file ASCII-only (PowerShell 5.1 misreads BOM-less UTF-8). Japanese text comes from og-data.json.
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$Lang = '')
+# -Lang '' = Japanese (docs/img/og). -Lang en|ko|zh-hans|zh-hant reads docs/img/og/<lang>/og-data.json and writes there.
 
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
 
-$dataPath = Join-Path $Root 'docs/img/og/og-data.json'
+$ogDir = if ($Lang) { "docs/img/og/$Lang" } else { 'docs/img/og' }
+$dataPath = Join-Path $Root "$ogDir/og-data.json"
 $json = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$outDir = Join-Path $Root 'docs/img/og'
+$outDir = Join-Path $Root $ogDir
+$drawFull = -not ($json.PSObject.Properties.Name -contains 'full') -or [bool]$json.full
 
 $W = 1200
-$fontName = 'Zen Maru Gothic'
+$fontName = if ($json.PSObject.Properties.Name -contains 'font' -and $json.font) { [string]$json.font } else { 'Zen Maru Gothic' }
 $fams = (New-Object System.Drawing.Text.InstalledFontCollection).Families | ForEach-Object { $_.Name }
 if ($fams -notcontains $fontName) { $fontName = 'Yu Gothic UI' }
 
@@ -165,10 +168,12 @@ foreach ($c in $json.chars) {
   SaveJpeg $bmp (Join-Path $outDir ($c.id + '-q.jpg'))
   $g.Dispose(); $bmp.Dispose()
 
-  $pair = NewCanvas $W 900; $bmp = $pair[0]; $g = $pair[1]
-  DrawCard $g $c 900 $true
-  SaveJpeg $bmp (Join-Path $outDir ($c.id + '-full.jpg'))
-  $g.Dispose(); $bmp.Dispose()
+  if ($drawFull) {
+    $pair = NewCanvas $W 900; $bmp = $pair[0]; $g = $pair[1]
+    DrawCard $g $c 900 $true
+    SaveJpeg $bmp (Join-Path $outDir ($c.id + '-full.jpg'))
+    $g.Dispose(); $bmp.Dispose()
+  }
   $n++
 }
 
@@ -201,7 +206,7 @@ $g.DrawString($json.labels.siteEyebrow, $f, (New-Object System.Drawing.SolidBrus
 $f = NewFont 24 $false
 $g.DrawString($json.labels.siteMeta, $f, (New-Object System.Drawing.SolidBrush($ink2)), (New-Object System.Drawing.RectangleF((92 + $m.Width + 52), 70, 600, 40)), $fmtLeft); $f.Dispose()
 # title and subtitle
-$f = NewFont 92 $true
+$f = FitFont $g $json.labels.siteTitle 92 1000 54 $true
 $g.DrawString($json.labels.siteTitle, $f, (New-Object System.Drawing.SolidBrush($ink)), (New-Object System.Drawing.RectangleF(84, 112, 1000, 120)), $fmtLeft); $f.Dispose()
 $f = NewFont 34 $true
 $g.DrawString($json.labels.siteSub, $f, (New-Object System.Drawing.SolidBrush($accent)), (New-Object System.Drawing.RectangleF(92, 232, 1000, 50)), $fmtLeft); $f.Dispose()
@@ -235,4 +240,4 @@ $g.DrawString($json.labels.credit2, $f, (New-Object System.Drawing.SolidBrush($i
 SaveJpeg $bmp (Join-Path $outDir 'site.jpg')
 $g.Dispose(); $bmp.Dispose()
 
-Write-Output ("rendered " + $n + " characters (simple + dopagaki + full) and site.jpg into " + $outDir)
+Write-Output ("rendered " + $n + " characters (simple + dopagaki" + $(if ($drawFull) { " + full" } else { "" }) + ") and site.jpg into " + $outDir)

@@ -1,0 +1,1510 @@
+{
+  "chars": {
+    "reimu": {
+      "ja": "博麗霊夢",
+      "en": "Reimu Hakurei",
+      "zh-Hans": "博丽灵梦",
+      "zh-Hant": "博麗靈夢",
+      "ko": "하쿠레이 레이무"
+    },
+    "marisa": {
+      "ja": "霧雨魔理沙",
+      "en": "Marisa Kirisame",
+      "zh-Hans": "雾雨魔理沙",
+      "zh-Hant": "霧雨魔理沙",
+      "ko": "키리사메 마리사"
+    },
+    "rumia": {
+      "ja": "ルーミア",
+      "en": "Rumia",
+      "zh-Hans": "露米娅",
+      "zh-Hant": "露米婭",
+      "ko": "루미아"
+    },
+    "daiyousei": {
+      "ja": "大妖精",
+      "en": "Daiyousei",
+      "zh-Hans": "大妖精",
+      "zh-Hant": "大妖精",
+      "ko": "대요정"
+    },
+    "cirno": {
+      "ja": "チルノ",
+      "en": "Cirno",
+      "zh-Hans": "琪露诺",
+      "zh-Hant": "琪露諾",
+      "ko": "치르노"
+    },
+    "meiling": {
+      "ja": "紅美鈴",
+      "en": "Hong Meiling",
+      "zh-Hans": "红美铃",
+      "zh-Hant": "紅美鈴",
+      "ko": "홍 메이링"
+    },
+    "koakuma": {
+      "ja": "小悪魔",
+      "en": "Koakuma",
+      "zh-Hans": "小恶魔",
+      "zh-Hant": "小惡魔",
+      "ko": "소악마"
+    },
+    "patchouli": {
+      "ja": "パチュリー・ノーレッジ",
+      "en": "Patchouli Knowledge",
+      "zh-Hans": "帕秋莉·诺蕾姬",
+      "zh-Hant": "帕秋莉·諾蕾姬",
+      "ko": "파츄리 널릿지"
+    },
+    "sakuya": {
+      "ja": "十六夜咲夜",
+      "en": "Sakuya Izayoi",
+      "zh-Hans": "十六夜咲夜",
+      "zh-Hant": "十六夜咲夜",
+      "ko": "이자요이 사쿠야"
+    },
+    "remilia": {
+      "ja": "レミリア・スカーレット",
+      "en": "Remilia Scarlet",
+      "zh-Hans": "蕾米莉亚·斯卡蕾特",
+      "zh-Hant": "蕾米莉亞·斯卡蕾特",
+      "ko": "레밀리아 스칼렛"
+    },
+    "flandre": {
+      "ja": "フランドール・スカーレット",
+      "en": "Flandre Scarlet",
+      "zh-Hans": "芙兰朵露·斯卡蕾特",
+      "zh-Hant": "芙蘭朵露·斯卡蕾特",
+      "ko": "플랑드르 스칼렛"
+    },
+    "letty": {
+      "ja": "レティ・ホワイトロック",
+      "en": "Letty Whiterock",
+      "zh-Hans": "蕾蒂·霍瓦特洛克",
+      "zh-Hant": "蕾蒂·霍瓦特洛克",
+      "ko": "레티 화이트락"
+    },
+    "chen": {
+      "ja": "橙",
+      "en": "Chen",
+      "zh-Hans": "橙",
+      "zh-Hant": "橙",
+      "ko": "첸"
+    },
+    "alice": {
+      "ja": "アリス・マーガトロイド",
+      "en": "Alice Margatroid",
+      "zh-Hans": "爱丽丝·玛格特洛依德",
+      "zh-Hant": "愛麗絲·瑪格特洛依德",
+      "ko": "앨리스 마가트로이드"
+    },
+    "lilywhite": {
+      "ja": "リリーホワイト",
+      "en": "Lily White",
+      "zh-Hans": "莉莉霍瓦特",
+      "zh-Hant": "莉莉霍瓦特",
+      "ko": "릴리 화이트"
+    },
+    "lunasa": {
+      "ja": "ルナサ・プリズムリバー",
+      "en": "Lunasa Prismriver",
+      "zh-Hans": "露娜萨·普莉兹姆利巴",
+      "zh-Hant": "露娜莎·普莉茲姆利巴",
+      "ko": "루나사 프리즘리버"
+    },
+    "merlin": {
+      "ja": "メルラン・プリズムリバー",
+      "en": "Merlin Prismriver",
+      "zh-Hans": "梅露兰·普莉兹姆利巴",
+      "zh-Hant": "梅露蘭·普莉茲姆利巴",
+      "ko": "메를랑 프리즘리버"
+    },
+    "lyrica": {
+      "ja": "リリカ・プリズムリバー",
+      "en": "Lyrica Prismriver",
+      "zh-Hans": "莉莉卡·普莉兹姆利巴",
+      "zh-Hant": "莉莉卡·普莉茲姆利巴",
+      "ko": "리리카 프리즘리버"
+    },
+    "youmu": {
+      "ja": "魂魄妖夢",
+      "en": "Youmu Konpaku",
+      "zh-Hans": "魂魄妖梦",
+      "zh-Hant": "魂魄妖夢",
+      "ko": "콘파쿠 요우무"
+    },
+    "yuyuko": {
+      "ja": "西行寺幽々子",
+      "en": "Yuyuko Saigyouji",
+      "zh-Hans": "西行寺幽幽子",
+      "zh-Hant": "西行寺幽幽子",
+      "ko": "사이교우지 유유코"
+    },
+    "ran": {
+      "ja": "八雲藍",
+      "en": "Ran Yakumo",
+      "zh-Hans": "八云蓝",
+      "zh-Hant": "八雲藍",
+      "ko": "야쿠모 란"
+    },
+    "yukari": {
+      "ja": "八雲紫",
+      "en": "Yukari Yakumo",
+      "zh-Hans": "八云紫",
+      "zh-Hant": "八雲紫",
+      "ko": "야쿠모 유카리"
+    },
+    "renko": {
+      "ja": "宇佐見蓮子",
+      "en": "Renko Usami",
+      "zh-Hans": "宇佐见莲子",
+      "zh-Hant": "宇佐見蓮子",
+      "ko": "우사미 렌코"
+    },
+    "maribel": {
+      "ja": "マエリベリー・ハーン",
+      "en": "Maribel Hearn",
+      "zh-Hans": "玛艾露贝莉·赫恩",
+      "zh-Hant": "瑪艾露貝莉·赫恩",
+      "ko": "마에리베리 한"
+    },
+    "rinnosuke": {
+      "ja": "森近霖之助",
+      "en": "Rinnosuke Morichika",
+      "zh-Hans": "森近霖之助",
+      "zh-Hant": "森近霖之助",
+      "ko": "모리치카 린노스케"
+    },
+    "tokiko": {
+      "ja": "名無しの本読み妖怪",
+      "en": "Tokiko",
+      "zh-Hans": "朱鹭子",
+      "zh-Hant": "朱鷺子",
+      "ko": "토키코"
+    },
+    "wriggle": {
+      "ja": "リグル・ナイトバグ",
+      "en": "Wriggle Nightbug",
+      "zh-Hans": "莉格露·奈特巴格",
+      "zh-Hant": "莉格露·奈特巴格",
+      "ko": "리글 나이트버그"
+    },
+    "mystia": {
+      "ja": "ミスティア・ローレライ",
+      "en": "Mystia Lorelei",
+      "zh-Hans": "米斯蒂娅·萝蕾拉",
+      "zh-Hant": "米斯蒂婭·蘿蕾拉",
+      "ko": "미스티아 로렐라이"
+    },
+    "keine": {
+      "ja": "上白沢慧音",
+      "en": "Keine Kamishirasawa",
+      "zh-Hans": "上白泽慧音",
+      "zh-Hant": "上白澤慧音",
+      "ko": "카미시라사와 케이네"
+    },
+    "tewi": {
+      "ja": "因幡てゐ",
+      "en": "Tewi Inaba",
+      "zh-Hans": "因幡帝",
+      "zh-Hant": "因幡帝",
+      "ko": "이나바 테위"
+    },
+    "reisen": {
+      "ja": "鈴仙・優曇華院・イナバ",
+      "en": "Reisen Udongein Inaba",
+      "zh-Hans": "铃仙·优昙华院·因幡",
+      "zh-Hant": "鈴仙·優曇華院·因幡",
+      "ko": "레이센 우동게인 이나바"
+    },
+    "eirin": {
+      "ja": "八意永琳",
+      "en": "Eirin Yagokoro",
+      "zh-Hans": "八意永琳",
+      "zh-Hant": "八意永琳",
+      "ko": "야고코로 에이린"
+    },
+    "kaguya": {
+      "ja": "蓬莱山輝夜",
+      "en": "Kaguya Houraisan",
+      "zh-Hans": "蓬莱山辉夜",
+      "zh-Hant": "蓬萊山輝夜",
+      "ko": "호라이산 카구야"
+    },
+    "mokou": {
+      "ja": "藤原妹紅",
+      "en": "Fujiwara no Mokou",
+      "zh-Hans": "藤原妹红",
+      "zh-Hant": "藤原妹紅",
+      "ko": "후지와라노 모코우"
+    },
+    "suika": {
+      "ja": "伊吹萃香",
+      "en": "Suika Ibuki",
+      "zh-Hans": "伊吹萃香",
+      "zh-Hant": "伊吹萃香",
+      "ko": "이부키 스이카"
+    },
+    "sunny": {
+      "ja": "サニーミルク",
+      "en": "Sunny Milk",
+      "zh-Hans": "桑尼米尔克",
+      "zh-Hant": "桑尼米爾克",
+      "ko": "서니 밀크"
+    },
+    "luna": {
+      "ja": "ルナチャイルド",
+      "en": "Luna Child",
+      "zh-Hans": "露娜切露德",
+      "zh-Hant": "露娜切露德",
+      "ko": "루나 차일드"
+    },
+    "star": {
+      "ja": "スターサファイア",
+      "en": "Star Sapphire",
+      "zh-Hans": "斯塔萨菲雅",
+      "zh-Hant": "斯塔薩菲雅",
+      "ko": "스타 사파이어"
+    },
+    "aya": {
+      "ja": "射命丸文",
+      "en": "Aya Shameimaru",
+      "zh-Hans": "射命丸文",
+      "zh-Hant": "射命丸文",
+      "ko": "샤메이마루 아야"
+    },
+    "medicine": {
+      "ja": "メディスン・メランコリー",
+      "en": "Medicine Melancholy",
+      "zh-Hans": "梅蒂欣·梅兰可莉",
+      "zh-Hant": "梅蒂欣·梅蘭可莉",
+      "ko": "메디슨 멜랑콜리"
+    },
+    "yuuka": {
+      "ja": "風見幽香",
+      "en": "Yuuka Kazami",
+      "zh-Hans": "风见幽香",
+      "zh-Hant": "風見幽香",
+      "ko": "카자미 유카"
+    },
+    "komachi": {
+      "ja": "小野塚小町",
+      "en": "Komachi Onozuka",
+      "zh-Hans": "小野塚小町",
+      "zh-Hant": "小野塚小町",
+      "ko": "오노즈카 코마치"
+    },
+    "eiki": {
+      "ja": "四季映姫・ヤマザナドゥ",
+      "en": "Eiki Shiki, Yamaxanadu",
+      "zh-Hans": "四季映姬·夜摩仙那度",
+      "zh-Hant": "四季映姬·夜摩仙那度",
+      "ko": "시키에이키 야마자나두"
+    },
+    "akyuu": {
+      "ja": "稗田阿求",
+      "en": "Hieda no Akyuu",
+      "zh-Hans": "稗田阿求",
+      "zh-Hant": "稗田阿求",
+      "ko": "히에다노 아큐"
+    },
+    "reisen2": {
+      "ja": "レイセン",
+      "en": "Reisen",
+      "zh-Hans": "Reisen",
+      "zh-Hant": "Reisen",
+      "ko": "레이센"
+    },
+    "yorihime": {
+      "ja": "綿月依姫",
+      "en": "Watatsuki no Yorihime",
+      "zh-Hans": "绵月依姬",
+      "zh-Hant": "綿月依姬",
+      "ko": "와타츠키노 요리히메"
+    },
+    "toyohime": {
+      "ja": "綿月豊姫",
+      "en": "Watatsuki no Toyohime",
+      "zh-Hans": "绵月丰姬",
+      "zh-Hant": "綿月豐姬",
+      "ko": "와타츠키노 토요히메"
+    },
+    "shizuha": {
+      "ja": "秋静葉",
+      "en": "Shizuha Aki",
+      "zh-Hans": "秋静叶",
+      "zh-Hant": "秋靜葉",
+      "ko": "아키 시즈하"
+    },
+    "minoriko": {
+      "ja": "秋穣子",
+      "en": "Minoriko Aki",
+      "zh-Hans": "秋穰子",
+      "zh-Hant": "秋穰子",
+      "ko": "아키 미노리코"
+    },
+    "hina": {
+      "ja": "鍵山雛",
+      "en": "Hina Kagiyama",
+      "zh-Hans": "键山雏",
+      "zh-Hant": "鍵山雛",
+      "ko": "카기야마 히나"
+    },
+    "nitori": {
+      "ja": "河城にとり",
+      "en": "Nitori Kawashiro",
+      "zh-Hans": "河城荷取",
+      "zh-Hant": "河城荷取",
+      "ko": "카와시로 니토리"
+    },
+    "momiji": {
+      "ja": "犬走椛",
+      "en": "Momiji Inubashiri",
+      "zh-Hans": "犬走椛",
+      "zh-Hant": "犬走椛",
+      "ko": "이누바시리 모미지"
+    },
+    "sanae": {
+      "ja": "東風谷早苗",
+      "en": "Sanae Kochiya",
+      "zh-Hans": "东风谷早苗",
+      "zh-Hant": "東風谷早苗",
+      "ko": "코치야 사나에"
+    },
+    "kanako": {
+      "ja": "八坂神奈子",
+      "en": "Kanako Yasaka",
+      "zh-Hans": "八坂神奈子",
+      "zh-Hant": "八坂神奈子",
+      "ko": "야사카 카나코"
+    },
+    "suwako": {
+      "ja": "洩矢諏訪子",
+      "en": "Suwako Moriya",
+      "zh-Hans": "洩矢诹访子",
+      "zh-Hant": "洩矢諏訪子",
+      "ko": "모리야 스와코"
+    },
+    "iku": {
+      "ja": "永江衣玖",
+      "en": "Iku Nagae",
+      "zh-Hans": "永江衣玖",
+      "zh-Hant": "永江衣玖",
+      "ko": "나가에 이쿠"
+    },
+    "tenshi": {
+      "ja": "比那名居天子",
+      "en": "Tenshi Hinanawi",
+      "zh-Hans": "比那名居天子",
+      "zh-Hant": "比那名居天子",
+      "ko": "히나나위 텐시"
+    },
+    "kisume": {
+      "ja": "キスメ",
+      "en": "Kisume",
+      "zh-Hans": "琪斯美",
+      "zh-Hant": "琪斯美",
+      "ko": "키스메"
+    },
+    "yamame": {
+      "ja": "黒谷ヤマメ",
+      "en": "Yamame Kurodani",
+      "zh-Hans": "黑谷山女",
+      "zh-Hant": "黑谷山女",
+      "ko": "쿠로다니 야마메"
+    },
+    "parsee": {
+      "ja": "水橋パルスィ",
+      "en": "Parsee Mizuhashi",
+      "zh-Hans": "水桥帕露西",
+      "zh-Hant": "水橋帕露西",
+      "ko": "미즈하시 파르시"
+    },
+    "yuugi": {
+      "ja": "星熊勇儀",
+      "en": "Yuugi Hoshiguma",
+      "zh-Hans": "星熊勇仪",
+      "zh-Hant": "星熊勇儀",
+      "ko": "호시구마 유기"
+    },
+    "satori": {
+      "ja": "古明地さとり",
+      "en": "Satori Komeiji",
+      "zh-Hans": "古明地觉",
+      "zh-Hant": "古明地覺",
+      "ko": "코메이지 사토리"
+    },
+    "orin": {
+      "ja": "火焔猫燐",
+      "en": "Rin Kaenbyou",
+      "zh-Hans": "火焰猫燐",
+      "zh-Hant": "火焰貓燐",
+      "ko": "카엔뵤 린"
+    },
+    "okuu": {
+      "ja": "霊烏路空",
+      "en": "Utsuho Reiuji",
+      "zh-Hans": "灵乌路空",
+      "zh-Hant": "靈烏路空",
+      "ko": "레이우지 우츠호"
+    },
+    "koishi": {
+      "ja": "古明地こいし",
+      "en": "Koishi Komeiji",
+      "zh-Hans": "古明地恋",
+      "zh-Hant": "古明地戀",
+      "ko": "코메이지 코이시"
+    },
+    "nazrin": {
+      "ja": "ナズーリン",
+      "en": "Nazrin",
+      "zh-Hans": "娜兹玲",
+      "zh-Hant": "娜茲玲",
+      "ko": "나즈린"
+    },
+    "kogasa": {
+      "ja": "多々良小傘",
+      "en": "Kogasa Tatara",
+      "zh-Hans": "多多良小伞",
+      "zh-Hant": "多多良小傘",
+      "ko": "타타라 코가사"
+    },
+    "ichirin": {
+      "ja": "雲居一輪",
+      "en": "Ichirin Kumoi",
+      "zh-Hans": "云居一轮",
+      "zh-Hant": "雲居一輪",
+      "ko": "쿠모이 이치린"
+    },
+    "murasa": {
+      "ja": "村紗水蜜",
+      "en": "Minamitsu Murasa",
+      "zh-Hans": "村纱水蜜",
+      "zh-Hant": "村紗水蜜",
+      "ko": "무라사 미나미츠"
+    },
+    "shou": {
+      "ja": "寅丸星",
+      "en": "Shou Toramaru",
+      "zh-Hans": "寅丸星",
+      "zh-Hant": "寅丸星",
+      "ko": "토라마루 쇼"
+    },
+    "byakuren": {
+      "ja": "聖白蓮",
+      "en": "Byakuren Hijiri",
+      "zh-Hans": "圣白莲",
+      "zh-Hant": "聖白蓮",
+      "ko": "히지리 뱌쿠렌"
+    },
+    "nue": {
+      "ja": "封獣ぬえ",
+      "en": "Nue Houjuu",
+      "zh-Hans": "封兽鵺",
+      "zh-Hant": "封獸鵺",
+      "ko": "호쥬 누에"
+    },
+    "hatate": {
+      "ja": "姫海棠はたて",
+      "en": "Hatate Himekaidou",
+      "zh-Hans": "姬海棠果",
+      "zh-Hant": "姬海棠果",
+      "ko": "히메카이도 하타테"
+    },
+    "kasen": {
+      "ja": "茨木華扇",
+      "en": "Kasen Ibaraki",
+      "zh-Hans": "茨木华扇",
+      "zh-Hant": "茨木華扇",
+      "ko": "이바라키 카센"
+    },
+    "kyouko": {
+      "ja": "幽谷響子",
+      "en": "Kyouko Kasodani",
+      "zh-Hans": "幽谷响子",
+      "zh-Hant": "幽谷響子",
+      "ko": "카소다니 쿄코"
+    },
+    "yoshika": {
+      "ja": "宮古芳香",
+      "en": "Yoshika Miyako",
+      "zh-Hans": "宫古芳香",
+      "zh-Hant": "宮古芳香",
+      "ko": "미야코 요시카"
+    },
+    "seiga": {
+      "ja": "霍青娥",
+      "en": "Seiga Kaku",
+      "zh-Hans": "霍青娥",
+      "zh-Hant": "霍青娥",
+      "ko": "곽청아"
+    },
+    "tojiko": {
+      "ja": "蘇我屠自古",
+      "en": "Tojiko Soga",
+      "zh-Hans": "苏我屠自古",
+      "zh-Hant": "蘇我屠自古",
+      "ko": "소가노 토지코"
+    },
+    "futo": {
+      "ja": "物部布都",
+      "en": "Mononobe no Futo",
+      "zh-Hans": "物部布都",
+      "zh-Hant": "物部布都",
+      "ko": "모노노베노 후토"
+    },
+    "miko": {
+      "ja": "豊聡耳神子",
+      "en": "Toyosatomimi no Miko",
+      "zh-Hans": "丰聪耳神子",
+      "zh-Hant": "豐聰耳神子",
+      "ko": "토요사토미미노 미코"
+    },
+    "mamizou": {
+      "ja": "二ッ岩マミゾウ",
+      "en": "Mamizou Futatsuiwa",
+      "zh-Hans": "二岩猯藏",
+      "zh-Hant": "二岩猯藏",
+      "ko": "후타츠이와 마미조"
+    },
+    "kosuzu": {
+      "ja": "本居小鈴",
+      "en": "Kosuzu Motoori",
+      "zh-Hans": "本居小铃",
+      "zh-Hant": "本居小鈴",
+      "ko": "모토오리 코스즈"
+    },
+    "kokoro": {
+      "ja": "秦こころ",
+      "en": "Hata no Kokoro",
+      "zh-Hans": "秦心",
+      "zh-Hant": "秦心",
+      "ko": "하타노 코코로"
+    },
+    "wakasagihime": {
+      "ja": "わかさぎ姫",
+      "en": "Wakasagihime",
+      "zh-Hans": "若鹭姬",
+      "zh-Hant": "若鷺姬",
+      "ko": "와카사기히메"
+    },
+    "sekibanki": {
+      "ja": "赤蛮奇",
+      "en": "Sekibanki",
+      "zh-Hans": "赤蛮奇",
+      "zh-Hant": "赤蠻奇",
+      "ko": "세키반키"
+    },
+    "kagerou": {
+      "ja": "今泉影狼",
+      "en": "Kagerou Imaizumi",
+      "zh-Hans": "今泉影狼",
+      "zh-Hant": "今泉影狼",
+      "ko": "이마이즈미 카게로"
+    },
+    "yatsuhashi": {
+      "ja": "九十九八橋",
+      "en": "Yatsuhashi Tsukumo",
+      "zh-Hans": "九十九八桥",
+      "zh-Hant": "九十九八橋",
+      "ko": "츠쿠모 야츠하시"
+    },
+    "benben": {
+      "ja": "九十九弁々",
+      "en": "Benben Tsukumo",
+      "zh-Hans": "九十九弁弁",
+      "zh-Hant": "九十九弁弁",
+      "ko": "츠쿠모 벤벤"
+    },
+    "seija": {
+      "ja": "鬼人正邪",
+      "en": "Seija Kijin",
+      "zh-Hans": "鬼人正邪",
+      "zh-Hant": "鬼人正邪",
+      "ko": "키진 세이자"
+    },
+    "shinmyoumaru": {
+      "ja": "少名針妙丸",
+      "en": "Shinmyoumaru Sukuna",
+      "zh-Hans": "少名针妙丸",
+      "zh-Hant": "少名針妙丸",
+      "ko": "스쿠나 신묘마루"
+    },
+    "raiko": {
+      "ja": "堀川雷鼓",
+      "en": "Raiko Horikawa",
+      "zh-Hans": "堀川雷鼓",
+      "zh-Hant": "堀川雷鼓",
+      "ko": "호리카와 라이코"
+    },
+    "sumireko": {
+      "ja": "宇佐見菫子",
+      "en": "Sumireko Usami",
+      "zh-Hans": "宇佐见堇子",
+      "zh-Hant": "宇佐見菫子",
+      "ko": "우사미 스미레코"
+    },
+    "seiran": {
+      "ja": "清蘭",
+      "en": "Seiran",
+      "zh-Hans": "清兰",
+      "zh-Hant": "清蘭",
+      "ko": "세이란"
+    },
+    "ringo": {
+      "ja": "鈴瑚",
+      "en": "Ringo",
+      "zh-Hans": "铃瑚",
+      "zh-Hant": "鈴瑚",
+      "ko": "링고"
+    },
+    "doremy": {
+      "ja": "ドレミー・スイート",
+      "en": "Doremy Sweet",
+      "zh-Hans": "哆来咪·苏伊特",
+      "zh-Hant": "哆來咪·蘇伊特",
+      "ko": "도레미 스위트"
+    },
+    "sagume": {
+      "ja": "稀神サグメ",
+      "en": "Sagume Kishin",
+      "zh-Hans": "稀神探女",
+      "zh-Hant": "稀神探女",
+      "ko": "키신 사구메"
+    },
+    "clownpiece": {
+      "ja": "クラウンピース",
+      "en": "Clownpiece",
+      "zh-Hans": "克劳恩皮丝",
+      "zh-Hant": "克勞恩皮絲",
+      "ko": "클라운피스"
+    },
+    "junko": {
+      "ja": "純狐",
+      "en": "Junko",
+      "zh-Hans": "纯狐",
+      "zh-Hant": "純狐",
+      "ko": "순호"
+    },
+    "hecatia": {
+      "ja": "ヘカーティア・ラピスラズリ",
+      "en": "Hecatia Lapislazuli",
+      "zh-Hans": "赫卡提亚·拉碧斯拉祖利",
+      "zh-Hant": "赫卡提亞·拉碧斯拉祖利",
+      "ko": "헤카티아 라피스라줄리"
+    },
+    "larva": {
+      "ja": "エタニティラルバ",
+      "en": "Eternity Larva",
+      "zh-Hans": "爱塔妮缇拉尔瓦",
+      "zh-Hant": "愛塔妮緹拉爾瓦",
+      "ko": "이터니티 라바"
+    },
+    "nemuno": {
+      "ja": "坂田ネムノ",
+      "en": "Nemuno Sakata",
+      "zh-Hans": "坂田合欢",
+      "zh-Hant": "坂田合歡",
+      "ko": "사카타 네무노"
+    },
+    "aunn": {
+      "ja": "高麗野あうん",
+      "en": "Aunn Komano",
+      "zh-Hans": "高丽野阿吽",
+      "zh-Hant": "高麗野阿吽",
+      "ko": "코마노 아운"
+    },
+    "narumi": {
+      "ja": "矢田寺成美",
+      "en": "Narumi Yatadera",
+      "zh-Hans": "矢田寺成美",
+      "zh-Hant": "矢田寺成美",
+      "ko": "야타데라 나루미"
+    },
+    "satono": {
+      "ja": "爾子田里乃",
+      "en": "Satono Nishida",
+      "zh-Hans": "尔子田里乃",
+      "zh-Hant": "爾子田里乃",
+      "ko": "니시다 사토노"
+    },
+    "mai": {
+      "ja": "丁礼田舞",
+      "en": "Mai Teireida",
+      "zh-Hans": "丁礼田舞",
+      "zh-Hant": "丁禮田舞",
+      "ko": "테이레이다 마이"
+    },
+    "okina": {
+      "ja": "摩多羅隠岐奈",
+      "en": "Okina Matara",
+      "zh-Hans": "摩多罗隐岐奈",
+      "zh-Hant": "摩多羅隱岐奈",
+      "ko": "마타라 오키나"
+    },
+    "joon": {
+      "ja": "依神女苑",
+      "en": "Joon Yorigami",
+      "zh-Hans": "依神女苑",
+      "zh-Hant": "依神女苑",
+      "ko": "요리가미 죠온"
+    },
+    "shion": {
+      "ja": "依神紫苑",
+      "en": "Shion Yorigami",
+      "zh-Hans": "依神紫苑",
+      "zh-Hant": "依神紫苑",
+      "ko": "요리가미 시온"
+    },
+    "eika": {
+      "ja": "戎瓔花",
+      "en": "Eika Ebisu",
+      "zh-Hans": "戎璎花",
+      "zh-Hant": "戎瓔花",
+      "ko": "에비스 에이카"
+    },
+    "urumi": {
+      "ja": "牛崎潤美",
+      "en": "Urumi Ushizaki",
+      "zh-Hans": "牛崎润美",
+      "zh-Hant": "牛崎潤美",
+      "ko": "우시자키 우루미"
+    },
+    "kutaka": {
+      "ja": "庭渡久侘歌",
+      "en": "Kutaka Niwatari",
+      "zh-Hans": "庭渡久侘歌",
+      "zh-Hant": "庭渡久侘歌",
+      "ko": "니와타리 쿠타카"
+    },
+    "yachie": {
+      "ja": "吉弔八千慧",
+      "en": "Yachie Kicchou",
+      "zh-Hans": "吉吊八千慧",
+      "zh-Hant": "吉弔八千慧",
+      "ko": "킷쵸 야치에"
+    },
+    "mayumi": {
+      "ja": "杖刀偶磨弓",
+      "en": "Mayumi Joutouguu",
+      "zh-Hans": "杖刀偶磨弓",
+      "zh-Hant": "杖刀偶磨弓",
+      "ko": "죠토구 마유미"
+    },
+    "keiki": {
+      "ja": "埴安神袿姫",
+      "en": "Keiki Haniyasushin",
+      "zh-Hans": "埴安神袿姬",
+      "zh-Hant": "埴安神袿姬",
+      "ko": "하니야스신 케이키"
+    },
+    "saki": {
+      "ja": "驪駒早鬼",
+      "en": "Saki Kurokoma",
+      "zh-Hans": "骊驹早鬼",
+      "zh-Hant": "驪駒早鬼",
+      "ko": "쿠로코마 사키"
+    },
+    "miyoi": {
+      "ja": "奥野田美宵",
+      "en": "Miyoi Okunoda",
+      "zh-Hans": "奥野田美宵",
+      "zh-Hant": "奧野田美宵",
+      "ko": "오쿠노다 미요이"
+    },
+    "mizuchi": {
+      "ja": "宮出口瑞霊",
+      "en": "Mizuchi Miyadeguchi",
+      "zh-Hans": "宫出口瑞灵",
+      "zh-Hant": "宮出口瑞靈",
+      "ko": "미야데구치 미즈치"
+    },
+    "mike": {
+      "ja": "豪徳寺ミケ",
+      "en": "Mike Goutokuji",
+      "zh-Hans": "豪德寺三花",
+      "zh-Hant": "豪德寺三花",
+      "ko": "고토쿠지 미케"
+    },
+    "takane": {
+      "ja": "山城たかね",
+      "en": "Takane Yamashiro",
+      "zh-Hans": "山城高岭",
+      "zh-Hant": "山城高嶺",
+      "ko": "야마시로 타카네"
+    },
+    "sannyo": {
+      "ja": "駒草山如",
+      "en": "Sannyo Komakusa",
+      "zh-Hans": "驹草山如",
+      "zh-Hant": "駒草山如",
+      "ko": "코마쿠사 산뇨"
+    },
+    "misumaru": {
+      "ja": "玉造魅須丸",
+      "en": "Misumaru Tamatsukuri",
+      "zh-Hans": "玉造魅须丸",
+      "zh-Hant": "玉造魅須丸",
+      "ko": "타마츠쿠리 미스마루"
+    },
+    "tsukasa": {
+      "ja": "菅牧典",
+      "en": "Tsukasa Kudamaki",
+      "zh-Hans": "菅牧典",
+      "zh-Hant": "菅牧典",
+      "ko": "쿠다마키 츠카사"
+    },
+    "megumu": {
+      "ja": "飯綱丸龍",
+      "en": "Megumu Iizunamaru",
+      "zh-Hans": "饭纲丸龙",
+      "zh-Hant": "飯綱丸龍",
+      "ko": "이즈나마루 메구무"
+    },
+    "chimata": {
+      "ja": "天弓千亦",
+      "en": "Chimata Tenkyuu",
+      "zh-Hans": "天弓千亦",
+      "zh-Hant": "天弓千亦",
+      "ko": "텐큐 치마타"
+    },
+    "momoyo": {
+      "ja": "姫虫百々世",
+      "en": "Momoyo Himemushi",
+      "zh-Hans": "姬虫百百世",
+      "zh-Hant": "姬蟲百百世",
+      "ko": "히메무시 모모요"
+    },
+    "yuuma": {
+      "ja": "饕餮尤魔",
+      "en": "Yuuma Toutetsu",
+      "zh-Hans": "饕餮尤魔",
+      "zh-Hant": "饕餮尤魔",
+      "ko": "토테츠 유마"
+    },
+    "biten": {
+      "ja": "孫美天",
+      "en": "Son Biten",
+      "zh-Hans": "孙美天",
+      "zh-Hant": "孫美天",
+      "ko": "손미천"
+    },
+    "enoko": {
+      "ja": "三頭慧ノ子",
+      "en": "Enoko Mitsugashira",
+      "zh-Hans": "三头慧之子",
+      "zh-Hant": "三頭慧之子",
+      "ko": "미츠가시라 에노코"
+    },
+    "chiyari": {
+      "ja": "天火人ちやり",
+      "en": "Chiyari Tenkajin",
+      "zh-Hans": "天火人血枪",
+      "zh-Hant": "天火人血槍",
+      "ko": "텐카진 치야리"
+    },
+    "hisami": {
+      "ja": "豫母都日狭美",
+      "en": "Hisami Yomotsu",
+      "zh-Hans": "豫母都日狭美",
+      "zh-Hant": "豫母都日狹美",
+      "ko": "요모츠 히사미"
+    },
+    "zanmu": {
+      "ja": "日白残無",
+      "en": "Zanmu Nippaku",
+      "zh-Hans": "日白残无",
+      "zh-Hant": "日白殘無",
+      "ko": "닛파쿠 잔무"
+    },
+    "ubame": {
+      "ja": "塵塚ウバメ",
+      "en": "Ubame Chirizuka",
+      "zh-Hans": "尘塚姥芽",
+      "zh-Hant": "塵塚姥芽",
+      "ko": "치리즈카 우바메"
+    },
+    "chimi": {
+      "ja": "封獣チミ",
+      "en": "Chimi Houjuu",
+      "zh-Hans": "封兽魑魅",
+      "zh-Hant": "封獸魑魅",
+      "ko": "호쥬 치미"
+    },
+    "nareko": {
+      "ja": "道神馴子",
+      "en": "Nareko Michigami",
+      "zh-Hans": "道神驯子",
+      "zh-Hant": "道神馴子",
+      "ko": "미치가미 나레코"
+    },
+    "yuiman": {
+      "ja": "ユイマン・浅間",
+      "en": "Yuiman Asama",
+      "zh-Hans": "维缦·浅间",
+      "zh-Hant": "維縵·淺間",
+      "ko": "유이만 아사마"
+    },
+    "ariya": {
+      "ja": "磐永阿梨夜",
+      "en": "Ariya Iwanaga",
+      "zh-Hans": "磐永阿梨夜",
+      "zh-Hant": "磐永阿梨夜",
+      "ko": "이와나가 아리야"
+    },
+    "nina": {
+      "ja": "渡里ニナ",
+      "en": "Nina Watari",
+      "zh-Hans": "渡里贝子",
+      "zh-Hant": "渡里貝子",
+      "ko": "와타리 니나"
+    }
+  },
+  "works": {
+    "東方紅魔郷": {
+      "en": "Embodiment of Scarlet Devil",
+      "zh-Hans": "东方红魔乡",
+      "zh-Hant": "東方紅魔鄉",
+      "ko": "동방홍마향"
+    },
+    "東方妖々夢": {
+      "en": "Perfect Cherry Blossom",
+      "zh-Hans": "东方妖妖梦",
+      "zh-Hant": "東方妖妖夢",
+      "ko": "동방요요몽"
+    },
+    "東方永夜抄": {
+      "en": "Imperishable Night",
+      "zh-Hans": "东方永夜抄",
+      "zh-Hant": "東方永夜抄",
+      "ko": "동방영야초"
+    },
+    "東方三月精": {
+      "en": "Touhou Sangetsusei",
+      "zh-Hans": "东方三月精",
+      "zh-Hant": "東方三月精",
+      "ko": "동방삼월정"
+    },
+    "東方花映塚": {
+      "en": "Phantasmagoria of Flower View",
+      "zh-Hans": "东方花映塚",
+      "zh-Hant": "東方花映塚",
+      "ko": "동방화영총"
+    },
+    "妖精大戦争": {
+      "en": "Great Fairy Wars",
+      "zh-Hans": "妖精大战争",
+      "zh-Hant": "妖精大戰爭",
+      "ko": "요정대전쟁"
+    },
+    "東方天空璋": {
+      "en": "Hidden Star in Four Seasons",
+      "zh-Hans": "东方天空璋",
+      "zh-Hant": "東方天空璋",
+      "ko": "동방천공장"
+    },
+    "東方緋想天": {
+      "en": "Scarlet Weather Rhapsody",
+      "zh-Hans": "东方绯想天",
+      "zh-Hant": "東方緋想天",
+      "ko": "동방비상천"
+    },
+    "東方非想天則": {
+      "en": "Touhou Hisoutensoku",
+      "zh-Hans": "东方非想天则",
+      "zh-Hant": "東方非想天則",
+      "ko": "동방비상천칙"
+    },
+    "東方萃夢想": {
+      "en": "Immaterial and Missing Power",
+      "zh-Hans": "东方萃梦想",
+      "zh-Hant": "東方萃夢想",
+      "ko": "동방췌몽상"
+    },
+    "東方剛欲異聞": {
+      "en": "Sunken Fossil World",
+      "zh-Hans": "东方刚欲异闻",
+      "zh-Hant": "東方剛欲異聞",
+      "ko": "동방강욕이문"
+    },
+    "東方文花帖": {
+      "en": "Shoot the Bullet",
+      "zh-Hans": "东方文花帖",
+      "zh-Hant": "東方文花帖",
+      "ko": "동방문화첩"
+    },
+    "東方獣王園": {
+      "en": "Unfinished Dream of All Living Ghost",
+      "zh-Hans": "东方兽王园",
+      "zh-Hant": "東方獸王園",
+      "ko": "동방수왕원"
+    },
+    "蓮台野夜行": {
+      "en": "Ghostly Field Club",
+      "zh-Hans": "莲台野夜行",
+      "zh-Hant": "蓮台野夜行",
+      "ko": "렌다이노 야행"
+    },
+    "夢違科学世紀": {
+      "en": "Changeability of Strange Dream",
+      "zh-Hans": "梦违科学世纪",
+      "zh-Hant": "夢違科學世紀",
+      "ko": "몽위과학세기"
+    },
+    "卯酉東海道": {
+      "en": "Retrospective 53 minutes",
+      "zh-Hans": "卯酉东海道",
+      "zh-Hant": "卯酉東海道",
+      "ko": "묘유동해도"
+    },
+    "大空魔術": {
+      "en": "Magical Astronomy",
+      "zh-Hans": "大空魔术",
+      "zh-Hant": "大空魔術",
+      "ko": "대공마술"
+    },
+    "東方香霖堂": {
+      "en": "Curiosities of Lotus Asia",
+      "zh-Hans": "东方香霖堂",
+      "zh-Hant": "東方香霖堂",
+      "ko": "동방향림당"
+    },
+    "東方儚月抄": {
+      "en": "Touhou Bougetsushou",
+      "zh-Hans": "东方儚月抄",
+      "zh-Hant": "東方儚月抄",
+      "ko": "동방맹월초"
+    },
+    "東方茨歌仙": {
+      "en": "Wild and Horned Hermit",
+      "zh-Hans": "东方茨歌仙",
+      "zh-Hant": "東方茨歌仙",
+      "ko": "동방자가선"
+    },
+    "東方紺珠伝": {
+      "en": "Legacy of Lunatic Kingdom",
+      "zh-Hans": "东方绀珠传",
+      "zh-Hant": "東方紺珠傳",
+      "ko": "동방감주전"
+    },
+    "東方深秘録": {
+      "en": "Urban Legend in Limbo",
+      "zh-Hans": "东方深秘录",
+      "zh-Hant": "東方深秘錄",
+      "ko": "동방심비록"
+    },
+    "東方憑依華": {
+      "en": "Antinomy of Common Flowers",
+      "zh-Hans": "东方凭依华",
+      "zh-Hant": "東方憑依華",
+      "ko": "동방빙의화"
+    },
+    "東方風神録": {
+      "en": "Mountain of Faith",
+      "zh-Hans": "东方风神录",
+      "zh-Hant": "東方風神錄",
+      "ko": "동방풍신록"
+    },
+    "東方心綺楼": {
+      "en": "Hopeless Masquerade",
+      "zh-Hans": "东方心绮楼",
+      "zh-Hant": "東方心綺樓",
+      "ko": "동방심기루"
+    },
+    "東方求聞史紀": {
+      "en": "Perfect Memento in Strict Sense",
+      "zh-Hans": "东方求闻史纪",
+      "zh-Hant": "東方求聞史紀",
+      "ko": "동방구문사기"
+    },
+    "東方求聞口授": {
+      "en": "Symposium of Post-mysticism",
+      "zh-Hans": "东方求闻口授",
+      "zh-Hant": "東方求聞口授",
+      "ko": "동방구문구수"
+    },
+    "東方鈴奈庵": {
+      "en": "Forbidden Scrollery",
+      "zh-Hans": "东方铃奈庵",
+      "zh-Hant": "東方鈴奈庵",
+      "ko": "동방영나암"
+    },
+    "東方錦上京": {
+      "en": "Fossilized Wonders",
+      "zh-Hans": "东方锦上京",
+      "zh-Hant": "東方錦上京",
+      "ko": "동방금상경"
+    },
+    "ダブルスポイラー": {
+      "en": "Double Spoiler",
+      "zh-Hans": "东方文花帖DS",
+      "zh-Hant": "東方文花帖DS",
+      "ko": "더블 스포일러"
+    },
+    "東方地霊殿": {
+      "en": "Subterranean Animism",
+      "zh-Hans": "东方地灵殿",
+      "zh-Hant": "東方地靈殿",
+      "ko": "동방지령전"
+    },
+    "東方星蓮船": {
+      "en": "Undefined Fantastic Object",
+      "zh-Hans": "东方星莲船",
+      "zh-Hant": "東方星蓮船",
+      "ko": "동방성련선"
+    },
+    "東方神霊廟": {
+      "en": "Ten Desires",
+      "zh-Hans": "东方神灵庙",
+      "zh-Hant": "東方神靈廟",
+      "ko": "동방신령묘"
+    },
+    "東方智霊奇伝": {
+      "en": "Foul Detective Satori",
+      "zh-Hans": "东方智灵奇传",
+      "zh-Hant": "東方智靈奇傳",
+      "ko": "동방지령기전"
+    },
+    "弾幕アマノジャク": {
+      "en": "Impossible Spell Card",
+      "zh-Hans": "弹幕天邪鬼",
+      "zh-Hant": "彈幕天邪鬼",
+      "ko": "탄막 아마노자쿠"
+    },
+    "東方文果真報": {
+      "en": "Alternative Facts in Eastern Utopia",
+      "zh-Hans": "东方文果真报",
+      "zh-Hant": "東方文果真報",
+      "ko": "동방문과진보"
+    },
+    "東方鬼形獣": {
+      "en": "Wily Beast and Weakest Creature",
+      "zh-Hans": "东方鬼形兽",
+      "zh-Hant": "東方鬼形獸",
+      "ko": "동방귀형수"
+    },
+    "東方輝針城": {
+      "en": "Double Dealing Character",
+      "zh-Hans": "东方辉针城",
+      "zh-Hant": "東方輝針城",
+      "ko": "동방휘침성"
+    },
+    "秘封ナイトメアダイアリー": {
+      "en": "Violet Detector",
+      "zh-Hans": "秘封噩梦日记",
+      "zh-Hant": "秘封噩夢日記",
+      "ko": "비봉 나이트메어 다이어리"
+    },
+    "バレットフィリア達の闇市場": {
+      "en": "100th Black Market",
+      "zh-Hans": "弹幕狂们的黑市",
+      "zh-Hant": "彈幕狂們的黑市",
+      "ko": "불릿필리아들의 암시장"
+    },
+    "東方酔蝶華": {
+      "en": "Lotus Eaters",
+      "zh-Hans": "东方醉蝶华",
+      "zh-Hant": "東方醉蝶華",
+      "ko": "동방취접화"
+    },
+    "東方虹龍洞": {
+      "en": "Unconnected Marketeers",
+      "zh-Hans": "东方虹龙洞",
+      "zh-Hant": "東方虹龍洞",
+      "ko": "동방홍룡동"
+    }
+  },
+  "changed": [
+    {
+      "id": "reisen2",
+      "lang": "en",
+      "from": "Reisen (Silent Sinner in Moon)",
+      "to": "Reisen",
+      "source": "https://en.touhouwiki.net/wiki/Characters"
+    },
+    {
+      "id": "biten",
+      "lang": "en",
+      "from": "Biten Son",
+      "to": "Son Biten",
+      "source": "https://en.touhouwiki.net/wiki/Characters"
+    },
+    {
+      "id": "remilia",
+      "lang": "zh-Hans",
+      "from": "蕾米莉亚·斯卡雷特",
+      "to": "蕾米莉亚·斯卡蕾特",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "flandre",
+      "lang": "zh-Hans",
+      "from": "芙兰朵露·斯卡雷特",
+      "to": "芙兰朵露·斯卡蕾特",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "alice",
+      "lang": "zh-Hans",
+      "from": "爱丽丝·玛格特罗伊德",
+      "to": "爱丽丝·玛格特洛依德",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "lilywhite",
+      "lang": "zh-Hans",
+      "from": "莉莉白",
+      "to": "莉莉霍瓦特",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "reisen2",
+      "lang": "zh-Hans",
+      "from": "铃仙（レイセン）",
+      "to": "Reisen",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "ubame",
+      "lang": "zh-Hans",
+      "from": "尘塚姥梅",
+      "to": "尘塚姥芽",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "yuiman",
+      "lang": "zh-Hans",
+      "from": "尤伊曼·浅间",
+      "to": "维缦·浅间",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "nina",
+      "lang": "zh-Hans",
+      "from": "渡里妮娜",
+      "to": "渡里贝子",
+      "source": "https://thwiki.cc/官方角色列表"
+    },
+    {
+      "id": "remilia",
+      "lang": "zh-Hant",
+      "from": "蕾米莉亞·斯卡雷特",
+      "to": "蕾米莉亞·斯卡蕾特",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "flandre",
+      "lang": "zh-Hant",
+      "from": "芙蘭朵露·斯卡雷特",
+      "to": "芙蘭朵露·斯卡蕾特",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "lilywhite",
+      "lang": "zh-Hant",
+      "from": "莉莉白",
+      "to": "莉莉霍瓦特",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "reisen2",
+      "lang": "zh-Hant",
+      "from": "鈴仙（レイセン）",
+      "to": "Reisen",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "ubame",
+      "lang": "zh-Hant",
+      "from": "塵塚姥梅",
+      "to": "塵塚姥芽",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "yuiman",
+      "lang": "zh-Hant",
+      "from": "尤伊曼·淺間",
+      "to": "維縵·淺間",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "nina",
+      "lang": "zh-Hant",
+      "from": "渡里妮娜",
+      "to": "渡里貝子",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "tokiko",
+      "lang": "zh-Hant",
+      "from": "朱鷺子（無名的讀書妖怪）",
+      "to": "朱鷺子",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "seiga",
+      "lang": "ko",
+      "from": "카쿠 세이가",
+      "to": "곽청아",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "junko",
+      "lang": "ko",
+      "from": "준코",
+      "to": "순호",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "biten",
+      "lang": "ko",
+      "from": "손 비텐",
+      "to": "손미천",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "shou",
+      "lang": "ko",
+      "from": "토라마루 쇼우",
+      "to": "토라마루 쇼",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "kagerou",
+      "lang": "ko",
+      "from": "이마이즈미 카게로우",
+      "to": "이마이즈미 카게로",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "larva",
+      "lang": "ko",
+      "from": "이터니티 라르바",
+      "to": "이터니티 라바",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "megumu",
+      "lang": "ko",
+      "from": "이이즈나마루 메구무",
+      "to": "이즈나마루 메구무",
+      "source": "https://namu.wiki/w/동방 프로젝트/등장인물"
+    },
+    {
+      "id": "tokiko",
+      "lang": "ko",
+      "from": "이름 없는 책 읽는 요괴",
+      "to": "토키코",
+      "source": "task instruction; namu.wiki lists this character as 책읽는 요괴"
+    },
+    {
+      "id": "work:妖精大戦争",
+      "lang": "en",
+      "from": "Fairy Wars",
+      "to": "Great Fairy Wars",
+      "source": "https://en.touhouwiki.net/wiki/Fossilized_Wonders (\"FW\" redirect note) / https://en.touhouwiki.net/wiki/Great_Fairy_Wars"
+    },
+    {
+      "id": "work:東方儚月抄",
+      "lang": "en",
+      "from": "Silent Sinner in Moon",
+      "to": "Touhou Bougetsushou",
+      "source": "https://en.touhouwiki.net/wiki/Characters"
+    },
+    {
+      "id": "work:ダブルスポイラー",
+      "lang": "zh-Hans",
+      "from": "Double Spoiler ～ 东方文花帖",
+      "to": "东方文花帖DS",
+      "source": "https://thwiki.cc/api.php?action=query&redirects=1&titles=..."
+    },
+    {
+      "id": "work:ダブルスポイラー",
+      "lang": "zh-Hant",
+      "from": "Double Spoiler",
+      "to": "東方文花帖DS",
+      "source": "converted from THBWiki simplified form character by character"
+    },
+    {
+      "id": "work:蓮台野夜行",
+      "lang": "ko",
+      "from": "연대야야행",
+      "to": "렌다이노 야행",
+      "source": "https://namu.wiki/w/동방 프로젝트/음악집"
+    },
+    {
+      "id": "work:東方儚月抄",
+      "lang": "ko",
+      "from": "동방몽월초",
+      "to": "동방맹월초",
+      "source": "https://namu.wiki/w/동방 프로젝트"
+    }
+  ],
+  "uncertain": [
+    {
+      "id": "tokiko",
+      "lang": "zh-Hans",
+      "note": "THBWiki page title is 无名的读书妖怪; 朱鹭子 is a redirect/alias. Kept 朱鹭子 per instruction."
+    },
+    {
+      "id": "tokiko",
+      "lang": "zh-Hant",
+      "note": "Converted from 朱鹭子; THBWiki canonical is 無名的讀書妖怪."
+    },
+    {
+      "id": "tokiko",
+      "lang": "ko",
+      "note": "namu.wiki lists her as 책읽는 요괴; 토키코 used per instruction."
+    },
+    {
+      "id": "tewi",
+      "lang": "zh-Hans",
+      "note": "THBWiki list displays 因幡天为 but the page title is 因幡帝 (因幡天为 redirects to it). Kept 因幡帝."
+    },
+    {
+      "id": "tewi",
+      "lang": "zh-Hant",
+      "note": "Same as zh-Hans; 因幡帝 unchanged."
+    },
+    {
+      "id": "reisen2",
+      "lang": "en",
+      "note": "Wiki page title is plain Reisen, identical in surface form to Reisen Udongein Inaba's given name; disambiguate in UI if needed."
+    },
+    {
+      "id": "reisen2",
+      "lang": "zh-Hans",
+      "note": "THBWiki page title is the Latin spelling Reisen (aliases 铃仙二号/泠仙); no hanzi name."
+    },
+    {
+      "id": "reisen2",
+      "lang": "zh-Hant",
+      "note": "Same as zh-Hans (Reisen)."
+    },
+    {
+      "id": "*",
+      "lang": "zh-Hant",
+      "note": "THBWiki has no server-side Traditional variant; all zh-Hant names are the translators' or my character-by-character conversions of THBWiki simplified names, not verified against a Traditional-Chinese source."
+    },
+    {
+      "id": "work:東方儚月抄",
+      "lang": "en",
+      "note": "Wiki series title is Touhou Bougetsushou; the translators' Silent Sinner in Moon is not a wiki title (the manga is Silent Sinner in Blue)."
+    },
+    {
+      "id": "work:*",
+      "lang": "en",
+      "note": "Game titles verified from the Characters page headings; print-work/CD English titles (e.g. Curiosities of Lotus Asia, Wild and Horned Hermit) matched from memory of wiki page titles, not fetched individually."
+    }
+  ],
+  "sources": [
+    "https://en.touhouwiki.net/wiki/Characters",
+    "https://en.touhouwiki.net/wiki/Fossilized_Wonders/Characters",
+    "https://en.touhouwiki.net/wiki/Fossilized_Wonders",
+    "https://thwiki.cc/官方角色列表 (fetched via https://thwiki.cc/api.php?action=parse&page=官方角色列表)",
+    "https://thwiki.cc/api.php (action=query&redirects=1 title/redirect checks)",
+    "https://namu.wiki/w/동방 프로젝트/등장인물",
+    "https://namu.wiki/w/동방 프로젝트",
+    "https://namu.wiki/w/동방 프로젝트/음악집"
+  ]
+}

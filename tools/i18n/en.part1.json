@@ -1,0 +1,679 @@
+{
+  "lang": "en",
+  "axes": [
+    {
+      "key": "ei",
+      "neg": "Introvert",
+      "pos": "Extrovert",
+      "negDesc": "Recharges in time alone",
+      "posDesc": "Recharges in a crowd"
+    },
+    {
+      "key": "sn",
+      "neg": "Sensing",
+      "pos": "Intuition",
+      "negDesc": "Values what is real and hands-on",
+      "posDesc": "Chases daydreams and flashes of insight"
+    },
+    {
+      "key": "tf",
+      "neg": "Feeling",
+      "pos": "Thinking",
+      "negDesc": "Decides by heart and feeling",
+      "posDesc": "Decides by logic and reason"
+    },
+    {
+      "key": "jp",
+      "neg": "Spontaneous",
+      "pos": "Planned",
+      "negDesc": "Prefers freedom and going with the flow",
+      "posDesc": "Prefers plans and discipline"
+    },
+    {
+      "key": "at",
+      "neg": "Sensitive",
+      "pos": "Unflappable",
+      "negDesc": "Attentive and easily bothered",
+      "posDesc": "Confident and unshaken"
+    },
+    {
+      "key": "hs",
+      "neg": "Candid",
+      "pos": "Schemer",
+      "negDesc": "Open and straight, nothing hidden",
+      "posDesc": "A sly hand at mind games"
+    },
+    {
+      "key": "ag",
+      "neg": "Gentle",
+      "pos": "Combative",
+      "negDesc": "Peaceful and dislikes conflict",
+      "posDesc": "Competitive and takes up any challenge"
+    },
+    {
+      "key": "mt",
+      "neg": "Innocent",
+      "pos": "Worldly",
+      "negDesc": "Innocent and led by curiosity",
+      "posDesc": "Calm and grown-up"
+    }
+  ],
+  "choices": [
+    "Agree",
+    "Somewhat agree",
+    "Neutral",
+    "Somewhat disagree",
+    "Disagree"
+  ],
+  "questions": [
+    { "i": 0, "text": "If I heard there was a party at the shrine, I'd want to go even if nobody invited me." },
+    { "i": 1, "text": "I love imagining things like 'what if it were like this instead?'" },
+    { "i": 2, "text": "When a friend tells me their worries, I start thinking about what they should do before I even say 'I get it.'" },
+    { "i": 3, "text": "I feel uneasy unless my plans are settled ahead of time." },
+    { "i": 4, "text": "I'm pretty confident in my own abilities and ideas." },
+    { "i": 5, "text": "Without some quiet time alone, I get completely worn out." },
+    { "i": 6, "text": "I'd rather learn something I can use right away than hear about things that may never come in handy." },
+    { "i": 7, "text": "Even if something is true, if it might hurt someone, I'll say it differently or keep it to myself." },
+    { "i": 8, "text": "With homework and promises, I only really get going at the last minute." },
+    { "i": 9, "text": "If it helps me reach my goal, hiding my true feelings or playing mind games is just normal." },
+    { "i": 10, "text": "I'm the kind who casually starts talking to people I've only just met." },
+    { "i": 11, "text": "I care less about the small details and more about the big picture and why things happen." },
+    { "i": 12, "text": "When I decide something, whether it makes logical sense matters more than how I feel." },
+    { "i": 13, "text": "My desk and my room are usually neat and tidy." },
+    { "i": 14, "text": "If someone challenges me, I just can't turn down the fight." },
+    { "i": 15, "text": "I feel more at ease having a long talk with a few people than whooping it up in a big crowd." },
+    { "i": 16, "text": "I trust the tried-and-true old ways more than trying out something new." },
+    { "i": 17, "text": "When I see someone in trouble, I can't leave them alone, whether or not there's anything in it for me." },
+    { "i": 18, "text": "Changing my plans to match my mood that day is actually fun." },
+    { "i": 19, "text": "People often tell me I seem calm or grown-up for my age." },
+    { "i": 20, "text": "When I'm thinking something over, I'd rather talk it out with someone than sort it out alone in my head." },
+    { "i": 21, "text": "I'm really drawn to worlds nobody has ever seen, like whatever lies beyond the Great Barrier." },
+    { "i": 22, "text": "In a discussion, when I notice someone's point doesn't make sense, I can't help pointing it out." },
+    { "i": 23, "text": "Rules and promises are worth keeping properly, even when they're a bit of a hassle." },
+    { "i": 24, "text": "I keep dwelling on my mistakes and on things people said to me long afterward." },
+    { "i": 25, "text": "Whatever I'm thinking shows right away on my face and in how I act." },
+    { "i": 26, "text": "Rather than get into a fight, I'd sooner back down and smooth things over." },
+    { "i": 27, "text": "When I find something interesting, I get so absorbed that I forget about everything else." },
+    { "i": 28, "text": "On days off, the best thing is holing up in my room or the library." },
+    { "i": 29, "text": "I'd rather enjoy the meal in front of me, a cup of tea and the scenery of the season than talk about faraway dreams." },
+    { "i": 30, "text": "Nothing matters more than everyone feeling relaxed and getting along." },
+    { "i": 31, "text": "Even when I have things to do, I drift off toward anything that looks more fun." },
+    { "i": 32, "text": "When something unexpected happens, I usually don't panic." },
+    { "i": 33, "text": "I'm pretty good at teasing people and talking them around." },
+    { "i": 34, "text": "If I can't accept something, I'll speak up clearly, no matter who I'm talking to." },
+    { "i": 35, "text": "I often end up being the one who looks after the younger kids." }
+  ],
+  "groups": {
+    "NT": { "name": "The Strategists", "note": "Intuition × Thinking" },
+    "NF": { "name": "The Idealists", "note": "Intuition × Feeling" },
+    "SJ": { "name": "The Keepers", "note": "Sensing × Planned" },
+    "SP": { "name": "The Free Spirits", "note": "Sensing × Spontaneous" }
+  },
+  "types": {
+    "INTJ": { "name": "The Lone Mastermind", "blurb": "Sees far ahead, writes the script alone, and quietly puts it into action." },
+    "INTP": { "name": "The Bookish Investigator", "blurb": "Nothing beats getting to the bottom of a question; lives in a world of logic and knowledge." },
+    "ENTJ": { "name": "The Dauntless Leader", "blurb": "Raises a grand goal, then moves people and circumstances alike to make it real." },
+    "ENTP": { "name": "The Rule-Breaking Schemer", "blurb": "Flips common sense upside down with curiosity and clever quibbles; often the spark behind an incident." },
+    "INFJ": { "name": "The Quiet Guide", "blurb": "Calmly ponders where people and the world are heading, and supports them with conviction." },
+    "INFP": { "name": "The Dreaming Visionary", "blurb": "Treasures the world and feelings inside; sensitive and richly imaginative." },
+    "ENFJ": { "name": "The Kindly Flag-Bearer", "blurb": "Speaks of ideals to draw people in and tries to lead everyone somewhere better." },
+    "ENFP": { "name": "The Sunny Free Spirit", "blurb": "Flits about on whims and curiosity, sweeping everyone up in the fun." },
+    "ISTJ": { "name": "The Steadfast Gatekeeper", "blurb": "Keeps to duty and the rules, getting things done quietly and reliably." },
+    "ISFJ": { "name": "The Devoted Supporter", "blurb": "Works tirelessly behind the scenes for the people and places that matter." },
+    "ESTJ": { "name": "The Disciplined Organizer", "blurb": "Draws clear lines between right and wrong and runs things practically." },
+    "ESFJ": { "name": "The Doting Favorite", "blurb": "Sociable and caring, warming the room from the center of the circle." },
+    "ISTP": { "name": "The Lone-Wolf Craftsman", "blurb": "Cool and practical, trusting only in their own skill and senses rather than the pack." },
+    "ISFP": { "name": "The Easygoing Aesthete", "blurb": "Gentle and sensory, cherishing their own pace and the things they love." },
+    "ESTP": { "name": "The Daring Gambler", "blurb": "Acts before thinking and lives for contests and thrills." },
+    "ESFP": { "name": "The Life of the Party", "blurb": "Bright, boisterous mood-maker who throws everything into this very moment." }
+  },
+  "works": {
+    "東方紅魔郷": "Embodiment of Scarlet Devil",
+    "東方妖々夢": "Perfect Cherry Blossom",
+    "東方永夜抄": "Imperishable Night",
+    "東方三月精": "Touhou Sangetsusei",
+    "東方花映塚": "Phantasmagoria of Flower View",
+    "妖精大戦争": "Fairy Wars",
+    "東方天空璋": "Hidden Star in Four Seasons",
+    "東方緋想天": "Scarlet Weather Rhapsody",
+    "東方非想天則": "Touhou Hisoutensoku",
+    "東方萃夢想": "Immaterial and Missing Power",
+    "東方剛欲異聞": "Sunken Fossil World",
+    "東方文花帖": "Shoot the Bullet",
+    "東方獣王園": "Unfinished Dream of All Living Ghost",
+    "蓮台野夜行": "Ghostly Field Club",
+    "夢違科学世紀": "Changeability of Strange Dream",
+    "卯酉東海道": "Retrospective 53 minutes",
+    "大空魔術": "Magical Astronomy",
+    "東方香霖堂": "Curiosities of Lotus Asia",
+    "東方儚月抄": "Silent Sinner in Moon",
+    "東方茨歌仙": "Wild and Horned Hermit",
+    "東方紺珠伝": "Legacy of Lunatic Kingdom",
+    "東方深秘録": "Urban Legend in Limbo",
+    "東方憑依華": "Antinomy of Common Flowers",
+    "東方風神録": "Mountain of Faith",
+    "東方心綺楼": "Hopeless Masquerade",
+    "東方求聞史紀": "Perfect Memento in Strict Sense",
+    "東方求聞口授": "Symposium of Post-mysticism",
+    "東方鈴奈庵": "Forbidden Scrollery",
+    "東方錦上京": "Fossilized Wonders",
+    "ダブルスポイラー": "Double Spoiler",
+    "東方地霊殿": "Subterranean Animism",
+    "東方星蓮船": "Undefined Fantastic Object",
+    "東方神霊廟": "Ten Desires",
+    "東方智霊奇伝": "Foul Detective Satori",
+    "弾幕アマノジャク": "Impossible Spell Card",
+    "東方文果真報": "Alternative Facts in Eastern Utopia",
+    "東方鬼形獣": "Wily Beast and Weakest Creature",
+    "東方輝針城": "Double Dealing Character",
+    "秘封ナイトメアダイアリー": "Violet Detector",
+    "バレットフィリア達の闇市場": "100th Black Market",
+    "東方酔蝶華": "Lotus Eaters",
+    "東方虹龍洞": "Unconnected Marketeers"
+  },
+  "quickMode": [
+    {
+      "name": "YOLO Mode",
+      "stampTitle": "YOLO Mode Verdict",
+      "stampSub": "Forced out of just 5 questions. It is definitely wrong!!",
+      "note": "Closest to the original joke: reckless, no regrets. Mode description: 5 random questions, a verdict by brute force. It WILL be wrong!"
+    },
+    {
+      "name": "Coin-Flip Mode",
+      "stampTitle": "Coin-Flip Verdict",
+      "stampSub": "Decided by force from 5 questions. Guaranteed wrong!!",
+      "note": "Stresses the randomness of the 5 picked questions. Mode description: 5 random questions, decided practically on a coin flip. It WILL be wrong!"
+    },
+    {
+      "name": "Lazy Mode",
+      "stampTitle": "Lazy Mode Verdict",
+      "stampSub": "Rammed through on 5 questions. Totally wrong, no doubt!!",
+      "note": "Stresses the reader's laziness in skipping 31 questions. Mode description: can't be bothered with 36? Take 5 random ones and force an answer. It WILL be wrong!"
+    }
+  ],
+  "chars": [
+    {
+      "id": "reimu",
+      "name": "Reimu Hakurei",
+      "catch": "Flying shrine maiden with nothing to hide",
+      "traits": ["Own pace", "Nothing hidden", "Sharp instincts", "Merciless"],
+      "desc": "A straight-shooting shrine maiden whose joys and tempers show plainly, and who is hopeless at lies and mind games. Most days she is a layabout sipping tea on the veranda, with no taste for effort or training. She gives nobody special treatment and keeps everyone at the same distance, yet humans and youkai alike somehow gather around her. When there is a job to do, she charges ahead on intuition and shows no mercy to anyone in her way."
+    },
+    {
+      "id": "marisa",
+      "name": "Marisa Kirisame",
+      "catch": "Sore loser who hides how hard she works",
+      "traits": ["Hates losing", "Hard worker", "Contrarian", "Nurturing"],
+      "desc": "A blunt talker who lies without a second thought, a contrarian by nature, yet underneath she is honest and looks after others. She longs for power and acts supremely confident, while behind the scenes she piles up steady, unglamorous effort that nobody gets to see. Curiosity takes her everywhere, and though people find her a nuisance, somehow nobody can hate her. She is also a thinker who calmly turns a situation around through research and indirect tactics."
+    },
+    {
+      "id": "rumia",
+      "name": "Rumia",
+      "catch": "A carefree drifter with nowhere to be",
+      "traits": ["Carefree", "Simple", "Lazy", "Elusive"],
+      "desc": "Exactly as childish and simple as she looks, a carefree youkai who never thinks deeply about anything. With no goals and no plans, she drifts through the day wherever her whim carries her. Conversations with her rarely connect, and it is hard to tell what she is thinking. She hates anything troublesome and cares so little about things that she does not even mind bumping into trees."
+    },
+    {
+      "id": "daiyousei",
+      "name": "Daiyousei",
+      "catch": "Cheerful, with a touch of shyness",
+      "traits": ["Cheerful", "Prankster", "Expressive", "Reserved"],
+      "desc": "Cheerful and fond of pranks, as a fairy should be. Her thinking is simple and her feelings show on her face at once. She does not bother with difficult matters and honestly enjoys every day playing with her friends. Still, she is on the reserved side for a fairy, and sometimes finds herself calming down an angry friend instead. Rather than stepping forward to make a fuss, she is the type who laughs along beside her best friend."
+    },
+    {
+      "id": "cirno",
+      "name": "Cirno",
+      "catch": "The strongest fairy, just ask her",
+      "traits": ["Self-assured", "Simple", "Combative", "Prankster"],
+      "desc": "A childish, swaggering fairy who never doubts for a moment that she is the strongest. Her body moves before she thinks, and she picks fights even with opponents far above her. She adores pranks like freezing frogs for fun, and never learns from her failures. Without a trace of two-facedness, she is also the leader figure who pulls the other fairies along with her spirit and momentum."
+    },
+    {
+      "id": "meiling",
+      "name": "Hong Meiling",
+      "catch": "The laid-back, good-natured gatekeeper",
+      "traits": ["Good-natured", "Laid-back", "Polite", "Approachable"],
+      "desc": "A calm, approachable gatekeeper who will almost never fight unless you start it. She has an easygoing friendliness and happily chats with the humans of the village. She is dutiful about showing proper respect to her superiors, yet she cannot shake the laziness that has her napping on the job. Her martial arts are the real thing, and she squarely accepts any match she is challenged to."
+    },
+    {
+      "id": "koakuma",
+      "name": "Koakuma",
+      "catch": "Whimsical and never thinks ahead",
+      "traits": ["Whimsical", "Prankster", "Impulsive"],
+      "desc": "A whimsical personality who acts on the mood of the moment and loves pranks that tease people. Because she acts before thinking about the consequences, her passing ideas turn straight into trouble. There is little malice in her; rather than scheming deeply, her charm is the lightness of trying something simply because it looks fun. Sitting still and staying calm is not her strong suit."
+    },
+    {
+      "id": "patchouli",
+      "name": "Patchouli Knowledge",
+      "catch": "A witch who's happy as long as she has books",
+      "traits": ["Composed", "Logical", "Shut-in", "Knowledge-hungry"],
+      "desc": "A born shut-in who is content as long as she is surrounded by books, with little interest in other people. Always composed, she explains things through logic and dryly pokes holes in her selfish friend and her airheaded attendant. Since most of her knowledge comes from books, her interpretations are a little peculiar. She is not as gloomy as she looks: she happily buries herself in research that interests her, and has the nerve not to yield an inch even in tense situations."
+    },
+    {
+      "id": "sakuya",
+      "name": "Sakuya Izayoi",
+      "catch": "Perfect and elegant, yet oddly spacey",
+      "traits": ["Perfectionist", "Spacey", "Own pace", "Loyal"],
+      "desc": "Her work is flawless and graceful, and as a servant she is beyond reproach. At the same time her thinking is somehow off-kilter, an airhead whose random remarks and misplaced worries leave everyone around her speechless. She keeps to herself socially and tends to focus on the task in front of her rather than the future. She never loses her composure, but in battle she shows a spirited, forceful side."
+    },
+    {
+      "id": "remilia",
+      "name": "Remilia Scarlet",
+      "catch": "The selfish yet generous young mistress",
+      "traits": ["Haughty", "Whimsical", "Proud", "Nurturing"],
+      "desc": "Haughty and selfish, and quick to get bored besides, the mistress of the mansion drags everyone along with her whims whenever she needs entertainment. Her pride in her kind is second to none, and she gets genuinely angry when it is slighted. Yet she usually has the generosity to laugh off cheek and rudeness, and she looks after her staff, minding their health and days off. Her mind is quick, but she rides the mood of the moment rather than plotting, and enjoys fooling around like a child."
+    },
+    {
+      "id": "flandre",
+      "name": "Flandre Scarlet",
+      "catch": "Sheltered vampire of reason and madness",
+      "traits": ["Volatile", "Intelligent", "Combative", "Shut-in"],
+      "desc": "Normally she speaks politely and elegantly, and she has the intelligence to build deductions from a few scattered clues. But at some trigger her wild temper surfaces, and she delights from the heart in breaking things and running riot. Since she acts without explaining her thoughts to anyone, her words and deeds seem abrupt and are hard to understand. Being alone does not trouble her, and now and then she shows the innocent gestures of a child."
+    },
+    {
+      "id": "letty",
+      "name": "Letty Whiterock",
+      "catch": "The easygoing mastermind who loves winter",
+      "traits": ["Easygoing", "Own pace", "No-nonsense", "Jokester"],
+      "desc": "An easygoing, gentle youkai who never breaks her own relaxed pace. All she wants is to savor her favorite season, and she does not dwell much on the passing of the seasons or on being exterminated. She has a playful streak, like coyly stepping forward as the culprit to someone hunting for a mastermind. Still, her pride as a youkai runs high, and she dislikes being lumped together with lesser ones."
+    },
+    {
+      "id": "chen",
+      "name": "Chen",
+      "catch": "The bakeneko bursting with energy",
+      "traits": ["Energetic", "Prankster", "Honest", "Childish"],
+      "desc": "A lively, restless bakeneko with the wits and manners of a human child. Her master dotes on her, but she is willful enough not always to obey orders. Wanting underlings who will do as she says, she gathers cats and struggles to win them over with food and catnip, only to get scratched and have nothing go her way. Even so, she proudly shows off her own territory."
+    },
+    {
+      "id": "alice",
+      "name": "Alice Margatroid",
+      "catch": "Cool, kind and sophisticated",
+      "traits": ["No-nonsense", "Indoor type", "Sensible", "Secretly timid"],
+      "desc": "An indoor type who prefers her own company, taking little interest in others and devoting herself to magical research. She has a no-nonsense nature that does not fuss over things, and she speaks little. Even so she shows up at banquets and festivals, and at heart she is kind, putting up lost travelers and seeing them home. A sensible person who knows how to read a room, she gladly accepts any challenge to a duel. For all her bravado, she is careful never to show her full strength."
+    },
+    {
+      "id": "lilywhite",
+      "name": "Lily White",
+      "catch": "The bubbly herald of spring",
+      "traits": ["Bubbly", "Smiling", "Excitable"],
+      "desc": "A bright fairy so overjoyed by the coming of spring that she flies around telling everyone, whether they want to hear it or not. Always smiling and carefree, she has no hidden side and no calculation. In early spring her excitement runs so high that she scatters bullets everywhere in her frolicking. Outside of spring, on the other hand, she cannot move as she would like, and she bottles up her frustration."
+    },
+    {
+      "id": "lunasa",
+      "name": "Lunasa Prismriver",
+      "catch": "The earnest, quiet eldest sister",
+      "traits": ["Earnest", "Quiet", "Pessimistic", "Caring sister"],
+      "desc": "A dependable honor student who cannot stand anything crooked. Quiet and low-key, she tends to voice a pessimistic view, which easily gives people a gloomy impression. Even so, she gets what needs doing done steadily, and as leader of the band she gives her sisters precise instructions. Honest at heart and never suspecting anyone, she is easily fooled, and she is always looking out for her sisters."
+    },
+    {
+      "id": "merlin",
+      "name": "Merlin Prismriver",
+      "catch": "The middle sister who never feels down",
+      "traits": ["Cheerful", "High-energy", "Positive", "Easygoing"],
+      "desc": "Always bright and brimming with ease, she simply does not know how to feel down. Whatever is said to her, she takes it positively without a care, and tries to put everyone around her in a cheerful mood. Her usual manner is gentle and relaxed, but once she is in the mood her energy shoots up all at once, and she starts saying such outlandish things that she can be hard to follow. She is sometimes strict with her younger sister and readily defers to her elder."
+    },
+    {
+      "id": "lyrica",
+      "name": "Lyrica Prismriver",
+      "catch": "The calculating, street-smart youngest",
+      "traits": ["Cunning", "Glib", "Street-smart", "Self-praising"],
+      "desc": "The glib, resourceful youngest sister. She pushes the tiresome jobs onto her sisters and calculates far ahead so that she herself comes out best with the least effort. Skilled at steering a conversation to suit the other person, she is the easiest of the three sisters to talk to. Confident in her own skill, she is quick to boast about it. When alone, she also shows an innocent side, happily hunting for sounds."
+    },
+    {
+      "id": "youmu",
+      "name": "Youmu Konpaku",
+      "catch": "Half-trained and far too straightforward",
+      "traits": ["Earnest", "Tries hard", "Easy target", "Scaredy-cat"],
+      "desc": "An earnest servant who throws herself fully into everything, though her efforts tend to spin their wheels. She is so straightforward that strong personalities tease her at once. There is a short-sightedness to her: once she gets an idea in her head she will go slashing at everyone she meets, and she is also an airhead who lets difficult talk go in one ear and out the other. On top of that, she is a scaredy-cat who cannot stand ghosts or scary stories."
+    },
+    {
+      "id": "yuyuko",
+      "name": "Yuyuko Saigyouji",
+      "catch": "Airy, elusive and razor-sharp",
+      "traits": ["Breezy", "Own pace", "Razor-sharp", "Unreadable"],
+      "desc": "A soft-spoken, breezy princess who talks at her own pace no matter what. Her floaty words and manner make her true intentions impossible to read, and even sharp minds find themselves swept along by her rhythm before they know it. She looks carefree, yet she has the keenness to see straight to the heart of a matter in an instant, and she never bothers to explain it. Her gentle air makes people warm to her, but she also has a hot-blooded fondness for a good match."
+    },
+    {
+      "id": "ran",
+      "name": "Ran Yakumo",
+      "catch": "The loyal, proud shikigami",
+      "traits": ["Earnest", "Loyal", "Polite", "Proud"],
+      "desc": "A calm, courteous and earnest shikigami who quietly carries out whatever work her master gives her. She reveres her master from the heart and takes pride in her position as a servant. She is good at calculation and planning, but rarely comes up with ideas and acts on her own, and she cannot always read the meaning behind what she is told. Polite to her household and to business partners, she tends to look down a little on everyone else, with a touch of hauteur."
+    },
+    {
+      "id": "yukari",
+      "name": "Yukari Yakumo",
+      "catch": "The sage who's shady through and through",
+      "traits": ["Shady", "Elusive", "Talkative", "Loves Gensokyo"],
+      "desc": "An unfathomable old youkai who never lets anyone read what she is thinking. Surprisingly talkative, she will tell you all sorts of things, but nobody knows how much of it is true, so she is hard to trust. Always composed, she keeps an eye on every quarter and pulls strings from behind the scenes. At the root of it lies a deep attachment to Gensokyo, and she gets truly angry at anyone who tramples on it. Most of the time she just sleeps, leaving the chores entirely to her shikigami."
+    },
+    {
+      "id": "renko",
+      "name": "Renko Usami",
+      "catch": "The Sealing Club's charge-at-the-fun half",
+      "traits": ["Doer", "Reckless", "Curious", "Logical"],
+      "desc": "The driving force of the club, a rough-and-ready, gutsy girl who acts the moment an idea strikes. Given a safe, boring path and a dangerous, interesting one, she picks the latter without hesitation and does not mind dragging her partner along. Faced with something unknown, she starts analyzing it logically before she thinks to be afraid, a scientist by temperament. She and her partner can argue without holding back, and her interest in the mysterious never runs dry."
+    },
+    {
+      "id": "maribel",
+      "name": "Maribel Hearn",
+      "catch": "The Sealing Club's dream-wandering half",
+      "traits": ["Cautious", "Passive", "Dreamy", "Scaredy-cat"],
+      "desc": "A cautious student who, compared with her action-loving partner, is slow to get moving and rarely acts on her own. She is also a perfectly ordinary sort who is honestly startled and uneasy when she runs into something unknown. She complains when her habitually late partner keeps her waiting, and the two trade jabs about each other's abilities, yet in the end they always chase the mysterious together. There is a precariousness to her, as she is easily drawn toward the border between dream and reality."
+    },
+    {
+      "id": "rinnosuke",
+      "name": "Rinnosuke Morichika",
+      "catch": "The trivia-loving shopkeeper who never moves",
+      "traits": ["Thinker", "Trivia lover", "Loner", "Hobbyist"],
+      "desc": "A mild-mannered shopkeeper who dislikes noisy places and prefers to sit quietly thinking by himself. His hobby is digging deep into things and building his own theories, and he has a tendency to show off his knowledge. He has little head for business, and keeps the items he takes a liking to instead of selling them. Rough stuff is not in his nature, and he grumbles about the regular who walks off with his goods but puts up with her all the same."
+    },
+    {
+      "id": "tokiko",
+      "name": "Tokiko",
+      "catch": "The nameless youkai who loves her books",
+      "traits": ["Book lover", "Single-minded", "Strong-willed", "Reckless"],
+      "desc": "A youkai whose name nobody knows, who gets so absorbed in a book that she will read it right there by the roadside. When a precious book is unjustly snatched from her, she has the nerve to march straight to the culprit's home, whoever they may be, and demand it back to their face. She has enough skill and cheek to land a surprise blow in return, but since she acts on anger rather than planning, she ends up driven off in the end."
+    },
+    {
+      "id": "wriggle",
+      "name": "Wriggle Nightbug",
+      "catch": "The swaggering leader of the insects",
+      "traits": ["Spirited", "Bravado", "Loyal friend", "Simple"],
+      "desc": "A spirited youkai who prides herself on leading the insects. She charges at opponents without weighing the gap in strength, and keeps up her bravado even when brushed off without a second glance. She has a simple side too, falling for a trap baited with sweet nectar. Her wish to improve the standing of the often-disliked insects is genuine, and she has the drive to lead her comrades into new ventures."
+    },
+    {
+      "id": "mystia",
+      "name": "Mystia Lorelei",
+      "catch": "The cheerful night sparrow who sings loud",
+      "traits": ["Carefree", "Loves singing", "Forgetful", "Cheeky"],
+      "desc": "A bottomlessly carefree night sparrow who enjoys nothing more than singing and playing pranks on the night roads. She belts out flashy, upbeat songs at full volume and does not care who finds it noisy. She hates having her territory disturbed, and at night she picks fights with anyone who comes along. Bent on ridding the world of grilled chicken, she opened a food stall, and has the cheek to sell eel to customers she herself has struck with night-blindness. Her forgetfulness is legendary, and she is passionate about her band with her friends."
+    },
+    {
+      "id": "keine",
+      "name": "Keine Kamishirasawa",
+      "catch": "The hot-blooded, doting teacher",
+      "traits": ["Conscientious", "Nurturing", "Hot-blooded", "Hasty judge"],
+      "desc": "A conscientious, caring teacher who cannot leave anyone in trouble alone. She has the fire to put herself on the line for whatever she has decided to protect. The flip side is that she is strong-willed and prone to jumping to conclusions, sizing people up too quickly and rushing ahead. Her stance of standing by humans never wavers, but in contrast to her usual stiffness, she grows rough-tempered on nights of the full moon."
+    },
+    {
+      "id": "tewi",
+      "name": "Tewi Inaba",
+      "catch": "The wily prankster rabbit who never learns",
+      "traits": ["Liar", "Prankster", "Cheeky", "Wily"],
+      "desc": "A short-tempered, cheeky rabbit who lives for deceiving and teasing people. She repeats her little swindles, gets paid back for them, and shows no sign of ever learning. Sloppy in the details, she often ends up the worse for it. Yet from her immensely long life she lets slip a knack for business and a presence that does not flinch even before heavyweights, and she keeps the rabbits firmly in line."
+    },
+    {
+      "id": "reisen",
+      "name": "Reisen Udongein Inaba",
+      "catch": "The timid moon rabbit who tries her best",
+      "traits": ["Sincere", "Easily cocky", "Timid", "Driven"],
+      "desc": "A bright, curious moon rabbit who gets carried away the moment things go well. Honest and good-natured at heart, she is a hard worker who grumbles her way through mountains of chores but gets them done. She is timid enough to run when frightened, yet she also has an odd drive that sends her dashing off without waiting for her superiors' approval. In battle she turns bold, while inside she tends to bottle up her frustrations. She is growing, little by little."
+    },
+    {
+      "id": "eirin",
+      "name": "Eirin Yagokoro",
+      "catch": "The genius, cold and compassionate",
+      "traits": ["Composed", "Strategist", "Erudite", "Playful"],
+      "desc": "An ever-composed, dependable strategist who reads ahead and acts on a vast store of knowledge and experience. She does not hesitate at a ruthless decision when she judges it necessary, yet she also has the deep compassion to keep caring for those with nowhere else to go. Diligent and devoted to research, she is nonetheless out of touch with everyday common sense, and has a habit of deliberately saying things in difficult ways to enjoy people's reactions. She has an offbeat playfulness too, such as teasing her apprentice."
+    },
+    {
+      "id": "kaguya",
+      "name": "Kaguya Houraisan",
+      "catch": "The Moon's spacey princess living for today",
+      "traits": ["Bubbly", "Curious", "Naive", "Family-kind"],
+      "desc": "A sheltered princess raised to be willful, who often makes naive, out-of-touch remarks. Never shy with strangers, she has a curiosity that bites at once at anything that looks interesting. She is so laid-back you would never guess she is a fugitive, and she values enjoying this very moment over the past. She is kind to her household and servants and never forgets a favor received. She also loves collecting rare treasures and showing them off."
+    },
+    {
+      "id": "mokou",
+      "name": "Fujiwara no Mokou",
+      "catch": "The jaded, hot-hearted softie",
+      "traits": ["Strong-willed", "Awkward", "Soft-hearted", "Self-mocking"],
+      "desc": "A strong-willed girl with a delinquent air and a jaded edge about her. She mocks her own circumstances and tends to treat herself roughly on purpose. She is not good at dealing with people, but at heart she is kind, silently seeing lost travelers home and gladly lending an ear to others' life stories. Curt most of the time, when something moves her she burns hotter than anyone."
+    },
+    {
+      "id": "suika",
+      "name": "Suika Ibuki",
+      "catch": "Tipsy, cheerful and spoiling for a match",
+      "traits": ["Cheerful", "Loves sake", "Contest lover", "Whimsical"],
+      "desc": "A cheerful oni who is always drunk and loves banquets and contests of strength. Impulsive, she tries any idea the moment it occurs to her, and she is selfish enough to settle in as a spectator and then complain that it is boring. She loves watching people gather and make a racket. Her pride in her kind is strong, yet unusually among her fellows she is not a purely honest sort, with a sly, hard-to-pin-down streak."
+    },
+    {
+      "id": "sunny",
+      "name": "Sunny Milk",
+      "catch": "The prankster fairy of sunlight",
+      "traits": ["Energetic", "Prankster", "Leader type", "Idea person"],
+      "desc": "The bright, energetic leader of the three fairies of light. She dreams up one prank scheme after another and pulls her friends along, but she is sloppy about the details and usually fails and pays for it. Her strength is the positivity that has her starting a new plot anyway, never learning her lesson. She looks carefree, yet she is the sharpest thinker of the three, and she frankly respects anyone she can rely on."
+    },
+    {
+      "id": "luna",
+      "name": "Luna Child",
+      "catch": "The careful, bookish fairy of moonlight",
+      "traits": ["Cautious", "Inquisitive", "Reality check", "Klutz"],
+      "desc": "A prank-loving fairy who nevertheless stands a step back from her two friends and looks at things carefully. She often plays the part of calmly pointing things out to companions who act on impulse. Fond of reading newspapers and books and of enjoying bitter flavors, she is a knowledge-seeker with settled tastes unusual for a fairy. For all that, she is a bit of a klutz, tripping or failing to escape at the crucial moment."
+    },
+    {
+      "id": "star",
+      "name": "Star Sapphire",
+      "catch": "The sly, self-serving fairy of starlight",
+      "traits": ["Crafty", "Quick-witted", "Own pace", "Cheeky"],
+      "desc": "Behind her gentle smile, a crafty fairy who maneuvers so that she alone never loses out. Even when acting with her friends she avoids the dangerous roles, and sometimes slips off to find her own fun in secret. She is quick-witted, seeing through a trap and then pretending to fall for it. She also has an unhurried side that enjoys modest pleasures like tending mushroom bonsai or waiting tables."
+    },
+    {
+      "id": "aya",
+      "name": "Aya Shameimaru",
+      "catch": "Pure and honest (so she says) ace reporter",
+      "traits": ["Brilliant", "Cunning", "Breezy", "Eager reporter"],
+      "desc": "A newspaper reporter who flies all over Gensokyo in search of a story. She is affable and polite with her interviewees, but she has a tengu's calculating streak, deferential to the strong and overbearing toward the weak. Her mind works extremely fast, and since she never shows her true feelings, adapting to whoever she faces, nobody can tell what lies beneath. At heart she is earnest and mindful of her place in the organization, and when an unexpected reaction throws her off her stride, she is surprisingly fragile."
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine Melancholy",
+      "catch": "Poison doll who knows nothing of the world",
+      "traits": ["Naive", "Impulsive", "Pure", "Hates humans"],
+      "desc": "A newborn youkai, born in a field of lilies of the valley, who has hardly ever been outside and whose only conversation partners were flowers. She impulsively sets out under the banner of liberating dolls, yet she has the honesty to listen meekly when told she knows nothing of the world. She hates humans and has no qualms about using poison, but with so little experience she is easily talked around."
+    },
+    {
+      "id": "yuuka",
+      "name": "Yuuka Kazami",
+      "catch": "Top-tier power who smiles and tends flowers",
+      "traits": ["Own pace", "Moody", "Polite", "Ferocious"],
+      "desc": "A youkai who wanders freely after the flowers of each season and prefers to spend her time alone. Usually she never stops smiling, her manner is courteous, and she even shows the kindness to warn passersby. But she has no mercy for anyone who disturbs her domain, and when she spots someone strong she wants to challenge them herself. Bound by no goal, she moves on the mood of the day, a powerhouse with all the time in the world."
+    },
+    {
+      "id": "komachi",
+      "name": "Komachi Onozuka",
+      "catch": "The cheeky shinigami who's a master slacker",
+      "traits": ["Cheerful", "Chatty", "Slacker", "Warm-hearted"],
+      "desc": "A cheerful ferryman with a frank nature who chats easily with anyone. She loves to talk, and before she knows it she is holding forth one-sidedly, sometimes drifting into a lecture. She makes a habit of slipping away from work to take it easy, and gets scolded whenever her boss catches her. Soft-hearted, she can never quite manage the coldness expected of a shinigami, and that human warmth is her charm."
+    },
+    {
+      "id": "eiki",
+      "name": "Eiki Shiki, Yamaxanadu",
+      "catch": "The Yama who loves to lecture and judge",
+      "traits": ["Conscientious", "Loves lecturing", "Fair", "Strict"],
+      "desc": "A principled Yama who is swayed by nobody's opinion and judges good from evil without hesitation. Utterly serious about her duties, she scolds her slacking subordinate every time she catches her. She is so dedicated that even in her free time she goes out to point out people's excesses and set them straight. She has a fairness that warns against prejudging others, and she is not all stiffness: she sometimes shows a gentle expression or a bright smile."
+    },
+    {
+      "id": "akyuu",
+      "name": "Hieda no Akyuu",
+      "catch": "The gifted girl devoted to the record",
+      "traits": ["Studious", "Active", "Expressive", "Proud"],
+      "desc": "She has made recording Gensokyo her life's work, and she is a doer who dives into the interviews and research it requires. She has the flexibility to bring new touches into traditional books to make them easier to read. A cheerful girl who jokes and laughs with those close to her, she takes pride in her knowledge and lends her strength freely when relied upon. She is also frank enough to say so when she does not know something."
+    },
+    {
+      "id": "reisen2",
+      "name": "Reisen (Silent Sinner in Moon)",
+      "catch": "The timid, cocky moon rabbit",
+      "traits": ["Timid", "Cocky", "Honest", "Klutz"],
+      "desc": "A moon rabbit who loves gossip and gets carried away the moment anything goes a little well. She once grew sick of her monotonous duties and ran away, but after being scolded she reflected on it and now obeys her mistress meekly. Unused to frightening or tense situations, she quickly loses her nerve. Many of her failures are endearing, like something done in full confidence that backfires."
+    },
+    {
+      "id": "yorihime",
+      "name": "Watatsuki no Yorihime",
+      "catch": "Vigilant, earnest Lunar princess (younger)",
+      "traits": ["Conscientious", "Proud", "Never careless", "Devoted student"],
+      "desc": "A disciplined guardian of the Moon who takes everything seriously. Proud, but never openly scornful of others, she speaks courteously to everyone. In battle she stays composed yet never lets her guard down. Her subordinates fear her training as harsh, though in truth she often lets things slide. A letter from the teacher she reveres sets her heart racing like a young girl's."
+    },
+    {
+      "id": "toyohime",
+      "name": "Watatsuki no Toyohime",
+      "catch": "Peach-loving carefree Lunar princess (elder)",
+      "traits": ["Bubbly", "Free-spirited", "Tomboy", "Generous"],
+      "desc": "A free-spirited princess who eats when she wants to eat and acts the moment an idea strikes. She skips training to spend her days strolling and reading, and cannot help spoiling the rabbits under her command. Even so, her mind is quick, and in a crisis she makes calm, unhurried judgments. She quietly supports her sister, who tends to take things too much to heart, and has the generosity to be tolerant even toward those from the Earth."
+    },
+    {
+      "id": "shizuha",
+      "name": "Shizuha Aki",
+      "catch": "The quiet goddess who dwells on endings",
+      "traits": ["Quiet", "Pessimistic", "Poetic soul", "Envious"],
+      "desc": "A quiet, melancholy goddess whose eyes always turn to endings and loneliness. She believes the autumn leaves she tends are the true stars of the season, and takes secret satisfaction in showing them off to her sister. Yet she also harbors the complicated feeling of quietly envying her popular sister. She easily sinks into her own world of aesthetics, reciting sentimental poetry in all seriousness. Once autumn passes, she sinks into gloom all at once."
+    },
+    {
+      "id": "minoriko",
+      "name": "Minoriko Aki",
+      "catch": "The simple, carefree harvest goddess",
+      "traits": ["Unaffected", "Carefree", "Hates losing", "Short-tempered"],
+      "desc": "An unaffected, cheerful and approachable goddess. She does not put on airs about being a god and wanders about wherever she likes. She is strongly competitive with her sister and boasts of the richness of her harvest, though inwardly she admires her sister's sense of beauty. She has the kindness to warn humans of danger, but she loses her temper quickly when treated lightly. In the cold season she loses her energy."
+    },
+    {
+      "id": "hina",
+      "name": "Hina Kagiyama",
+      "catch": "Kind curse goddess who takes on misfortune",
+      "traits": ["Friendly", "Devoted", "Bright", "Soft-hearted"],
+      "desc": "A devoted being who gathers people's misfortune onto herself and keeps watch so that it never returns to them. Because she brings bad luck to anyone near her, she is avoided, but she means no harm at all; in fact she is bright and friendly. When she sees a human heading somewhere dangerous, she blocks the way to send them safely home. Hers is the quiet courage to keep fulfilling her role even without reward."
+    },
+    {
+      "id": "nitori",
+      "name": "Nitori Kawashiro",
+      "catch": "The shy but shrewd engineer",
+      "traits": ["Tech lover", "Shy", "Money-grubber", "Foul-mouthed"],
+      "desc": "An engineer-type kappa who cannot resist tinkering with machines and new technology. She calls humans her allies, yet turns shy when face to face with them. When money is involved, though, she has no reserve, trying to profit from dubious businesses and keeping an extremely sharp eye on the bottom line. Glib and foul-mouthed, she also has an awkward side, watching the latest trends with a cool eye while unable to simply enjoy them."
+    },
+    {
+      "id": "momiji",
+      "name": "Momiji Inubashiri",
+      "catch": "The dutiful far-sighted eyes of the mountain",
+      "traits": ["Dutiful", "Stiff", "Duty-bound", "Brave"],
+      "desc": "A duty-first patrol guard who keeps a sharp eye out for intruders on the mountain. She answers interviews bluntly and stiffly, with the air of a warrior. As a low-ranking member of her organization she worries about what her superiors think, and sometimes lets slip complaints about her work. She is scrupulous about adjusting her manner of speech to whoever she addresses, and when it comes to a fight she bares her fangs bravely. Off duty she enjoys shogi."
+    },
+    {
+      "id": "sanae",
+      "name": "Sanae Kochiya",
+      "catch": "The earnest, slightly off living god",
+      "traits": ["Honest", "Earnest", "Self-assured", "Spacey"],
+      "desc": "An honest girl with a strong sense of responsibility, who sees through whatever she is entrusted with. Pleasant and sociable, she is easily influenced by those around her, and once she gets an idea in her head she charges straight ahead. Having grown up in the Outside World, her sensibilities are a little off from everyone else's, and she often says and does odd things. Her eyes light up at talk of robots or space, and she is a confident sort who has discovered the fun of exterminating youkai."
+    },
+    {
+      "id": "kanako",
+      "name": "Kanako Yasaka",
+      "catch": "The frank, ambitious goddess from outside",
+      "traits": ["Frank", "Ambitious", "Loves innovation", "Doting parent"],
+      "desc": "A goddess of imposing presence who nonetheless hates stuffiness and mixes easily with anyone. She loves festivals and banquets and quickly warms up even to youkai. She pushes forward one large-scale project after another using new technology, and often keeps the heart of her aims to herself, yet her cheerfulness keeps her from ever seeming sinister. When it comes to the girl of her household, she has a worrying side too."
+    },
+    {
+      "id": "suwako",
+      "name": "Suwako Moriya",
+      "catch": "The easygoing, unfathomable native god",
+      "traits": ["Easygoing", "Plays dumb", "Self-willed", "Dark side"],
+      "desc": "A goddess who is usually relaxed and gentle, enjoying her days with an easy heart. Her replies are often evasive, and the people around her find it hard to tell where her true feelings lie. In spite of her childlike appearance, a casual word of hers can reveal the weight and menace of an ancient god. She has an unrestrained streak, pushing ahead with her ideas on her own, and she often bickers with her partner over trifles. She fusses over her descendant like a parent."
+    },
+    {
+      "id": "iku",
+      "name": "Iku Nagae",
+      "catch": "The cool, tactful envoy of the Dragon Palace",
+      "traits": ["Reserved", "Unbothered", "Businesslike", "Politely rude"],
+      "desc": "A reserved personality who never pushes herself forward and keeps a step back in any setting. Laid-back and not much interested in what others do, she dislikes going to unnecessary trouble. Her speech is always polite, yet somehow curt and businesslike, and she sometimes talks as if looking a little down on those of the Earth. Since she states only her business briefly and leaves, she is easily misunderstood."
+    },
+    {
+      "id": "tenshi",
+      "name": "Tenshi Hinanawi",
+      "catch": "The spoiled celestial who hates boredom",
+      "traits": ["Spoiled", "Self-assured", "Short-tempered", "Crafty"],
+      "desc": "A self-centered young lady who, having grown up wanting for nothing, hates it when things do not go her way. Absolutely confident in her own power, she looks down on everyone around her and has the childishness to fly into a rage over trifles. To relieve her boredom she will happily stir up a major commotion. At the same time she has the shrewdness to pretend obedience while advancing a scheme behind the scenes, and she is aware of her own faults."
+    },
+    {
+      "id": "kisume",
+      "name": "Kisume",
+      "catch": "The shy, savage girl in a bucket",
+      "traits": ["Shy", "Hides away", "Savage", "Silent"],
+      "desc": "An extremely shy youkai who feels at home in cramped, dark places and lives permanently inside her bucket. She rarely appears before others, but she is not meek: she hides a youkai's ferocity and will readily attack any human she finds. She sometimes frightens people with an eerie laugh, a stark contrast to her adorable looks. Her distinguishing feature is a wild temper that knows no restraint."
+    },
+    {
+      "id": "yamame",
+      "name": "Yamame Kurodani",
+      "catch": "The bright, friendly idol of the underground",
+      "traits": ["Bright", "Friendly", "Popular", "Bit combative"],
+      "desc": "Because of her dangerous power she tends to be met with wariness at first, but she is a sunny youkai who warms up the moment you exchange words with her. She never wields her dangerous ability recklessly, and she is widely liked among her acquaintances. She greets rare visitors with the manner of a doting auntie. A little quick to fight, she is eager for any flashy contest. She also has a sly side, targeting weakened opponents."
+    },
+    {
+      "id": "parsee",
+      "name": "Parsee Mizuhashi",
+      "catch": "Bridge princess torn by envy, kind at heart",
+      "traits": ["Envious", "Self-deprecating", "Sharp-tongued", "Loyal friend"],
+      "desc": "A troublesome personality who cannot help noticing other people's happiness and good points, and cannot help envying them. She thinks little of herself, and when she finds nothing to envy in someone, she starts boasting about her own misfortunes. Her tongue is sharp, insulting people to their faces, yet as a guardian watching over travelers she kindly warns them of danger. Hidden underneath is a true kindness, like lending a friend a hand while muttering spiteful remarks."
+    },
+    {
+      "id": "yuugi",
+      "name": "Yuugi Hoshiguma",
+      "catch": "The big-hearted, easygoing oni boss",
+      "traits": ["Big-hearted", "Honest", "Contest lover", "Boss type"],
+      "desc": "An oni of broad, unbothered temperament who truly enjoys life underground. She has so much to spare that she fights under a self-imposed rule of never spilling her sake, and laughs it off calmly even when she loses. She hates lies and trickery, and takes a liking to anyone who challenges her head-on. As a big name in town she handles disputes and does the persuading, a caring boss who looks after her own."
+    },
+    {
+      "id": "satori",
+      "name": "Satori Komeiji",
+      "catch": "The quiet mistress who reads every heart",
+      "traits": ["Quiet", "Self-assured", "Thick-skinned", "Loving"],
+      "desc": "The composed mistress of the palace, who avoids meeting people and lives there quietly. Her manner is gentle, but she has little inclination to converse, and because she guesses and voices people's thoughts before they speak, she tends to be kept at arm's length. She has a strong heart that stays unshaken even when disliked, and an unwavering pride in her power. On her pets and her sister she lavishes a mother's deep affection, and she has a strong sense of responsibility as the palace's keeper."
+    },
+    {
+      "id": "orin",
+      "name": "Rin Kaenbyou",
+      "catch": "The cheerful, caring kasha",
+      "traits": ["Cheerful", "Friendly", "Caring", "Hard worker"],
+      "desc": "A lively, friendly personality who chats easily even with people she has just met. She cannot leave her friends alone and runs around on her own initiative to sort out their troubles. She adores her mistress like a parent and fears her too, trying to quietly clear up anything that might earn a scolding. Once she has decided on something she keeps coming back to it however many times it takes, and she has the diligence to build her strength step by step."
+    },
+    {
+      "id": "okuu",
+      "name": "Utsuho Reiuji",
+      "catch": "The pure, cocky sun of the underground",
+      "traits": ["Honest", "Cocky", "Pure", "Forgetful"],
+      "desc": "A straightforward soul who knows nothing of doubt and believes whatever she is told. She works earnestly at the jobs she is given, but the moment she gains great power she gets carried away and rushes ahead without a thought for the consequences. Her memory is poor and small details slip her mind at once, yet she never forgets the people who matter to her, like her mistress and her best friend. She is as innocent and open as a child."
+    },
+    {
+      "id": "koishi",
+      "name": "Koishi Komeiji",
+      "catch": "Curious oddball wandering unconsciously",
+      "traits": ["Innocent", "Curious", "Wanderer", "Oddball"],
+      "desc": "A free girl who cannot stay in one place and wanders wherever her interest leads. She is so bright and easygoing you would never guess she has closed off her heart, and her speech is surprisingly polite. Her body moves before she thinks, and nobody can predict what she will do. With an innocent smile she casually says things that are cutting or alarming. Deep down lies a sensitivity that once feared being disliked."
+    },
+    {
+      "id": "nazrin",
+      "name": "Nazrin",
+      "catch": "The clever, shrewd little general",
+      "traits": ["Clever", "Loyal", "Overbearing", "Faint-hearted"],
+      "desc": "A practical worker, loyal to her master and her assigned duties, who quietly carries out her job of finding lost things. Clever and sharp, she borrows the authority of her backer to talk down to others in a lofty, mocking tone. At heart, though, she is timid: she does not resist when someone pushes back hard, and she withdraws quickly once she sees the odds against her. Compared with those around her, her thinking is sensible, and she coolly weighs gains and losses."
+    },
+    {
+      "id": "kogasa",
+      "name": "Kogasa Tatara",
+      "catch": "The undaunted would-be scarer",
+      "traits": ["Friendly", "Honest", "Headlong", "Hard worker"],
+      "desc": "A bright, boisterous youkai who approaches anyone with easy friendliness. Her one wish is to surprise people, and she works out one trick after another, but since she acts the moment an idea strikes, her efforts often come to nothing. She has an honesty that takes whatever she is told at face value, and there is something childlike in her words and deeds. A hard worker who tries again the next day after every failure, she is terribly crestfallen when she is simply ignored."
+    },
+    {
+      "id": "ichirin",
+      "name": "Ichirin Kumoi",
+      "catch": "The gutsy, dependable nun",
+      "traits": ["Earnest", "Resourceful", "Gutsy", "Hasty judge"],
+      "desc": "A dependable nun who takes on duties without needing to be asked. Earnest yet quick-witted, she has the knack for handling her stubborn partner well. She has the guts to stand alone against terrifying opponents, but she often jumps to conclusions and lashes out without hearing the other side, and she is harsh toward other teachings. She is weak to the temptation of sake and has a surprisingly fun-loving side."
+    },
+    {
+      "id": "murasa",
+      "name": "Minamitsu Murasa",
+      "catch": "The soft-spoken, well-spoken captain",
+      "traits": ["Bright", "Good talker", "Polite", "Composed"],
+      "desc": "Once a wild spirit, now a calm, cheerful captain who is good at talking with people. She deals courteously even with those who board her ship uninvited, and has the composure not to show her frustration when she loses a match. She has the good manners to apologize properly when she admits she was wrong, and she carries herself mindful of her role as captain. She holds her benefactor in deep affection and lives in mutual trust with her crewmates."
+    }
+  ]
+}

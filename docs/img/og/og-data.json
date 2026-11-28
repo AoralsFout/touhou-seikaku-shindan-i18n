@@ -1,5 +1,9 @@
 {
   "site": "https://nishikawa251.github.io/touhou-seikaku-shindan/",
+  "lang": "ja",
+  "dir": "",
+  "font": "Zen Maru Gothic",
+  "full": true,
   "labels": {
     "title": "東方キャラ性格診断",
     "pre": "あなたにいちばん近いのは",

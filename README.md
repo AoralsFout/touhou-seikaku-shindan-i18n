@@ -66,7 +66,14 @@ node tools/serve.mjs 4173
 
 姓と名で分けたふりがなは `tools/ruby.json` にあります(`[["博麗","はくれい"],["霊夢","れいむ"]]` の形。読みのない部分は `null`)。
 
-フォント(Zen Maru Gothic)は Google Fonts に接続せず `docs/fonts/` から配信しています。内部用のテキストチェックページは `node tools/serve.mjs 4173` のあと http://localhost:4173/tools/review.html で開けます(公開サイトには含まれません)。
+フォントは Google Fonts に接続せず `docs/fonts/` から配信しています(日本語・英語: Zen Maru Gothic、韓国語: Noto Sans KR、簡体字: Noto Sans SC、繁体字: Noto Sans TC。取り込みは `node tools/fonts.mjs`)。内部用のテキストチェックページは `node tools/serve.mjs 4173` のあと http://localhost:4173/tools/review.html で開けます(公開サイトには含まれません)。
+
+## 言語(英語・韓国語・中国語)
+
+- 日本語が `docs/` 直下、各言語は `docs/en/`・`docs/ko/`・`docs/zh-hans/`・`docs/zh-hant/`。中身は同じ app.js で、各言語の index.html が `i18n/<lang>.js`(翻訳の束)を先に読み込む。
+- 翻訳の元は `tools/i18n/`: `source.ja.json`(日本語の元データ)、`<lang>.part1.json`・`part2.json`(質問・タイプ・キャラ)、`ui.<lang>.json`(画面の文言)、`names.json`(キャラ名と作品名の各言語表記。Touhou Wiki・THBWiki・나무위키で照合)。
+- 直したら `node tools/build-i18n.mjs`(束と index.html) → `node tools/build-share.mjs`(共有ページ) → `powershell -File tools/og.ps1 -Lang en` など(画像)。各言語の共有画像はシンプル版とドパガキ版だけで、詳細版(説明文つき)は日本語のみ。
+- ふりがなは日本語だけ。言語の切り替えはフッターのリンク(ハッシュを引き継ぐ)。
 
 ## 解析(GoatCounter)
 
@@ -77,6 +84,6 @@ node tools/serve.mjs 4173
 - プログラム(HTML・CSS・JavaScript、tools/ のスクリプト)は MIT License(LICENSE を参照)。
 - キャラクターイラストの著作権は粗茶さんにあり、このリポジトリのライセンスには含まれません。無断での転載・再配布はしないでください。
 - キャラクターの紹介文・判定データは本サイト用に書き起こしたもので、東方Projectの二次創作ガイドラインの範囲内で作った二次創作物です。
-- Zen Maru Gothic は SIL Open Font License 1.1 で配布されているフォントです(docs/fonts/)。
+- Zen Maru Gothic と Noto Sans KR / SC / TC は SIL Open Font License 1.1 で配布されているフォントです(docs/fonts/)。
 
 作者: [@nishikawa_huton](https://x.com/nishikawa_huton)

@@ -1,9 +1,12 @@
-// 共有用の静的ページ(docs/s/<id>.html)と、OGP 画像を描くための og-data.json を作る
-// 使い方: node tools/build-share.mjs  →  そのあと powershell -File tools/og.ps1 で画像を描く
+// 共有用の静的ページと、OGP 画像を描くための og-data.json を作る(日本語 + 各言語)
+//   日本語: docs/s/<id>.html, docs/s/<id>-q.html, docs/img/og/og-data.json
+//   各言語: docs/<lang>/s/<id>.html, docs/<lang>/s/<id>-q.html, docs/img/og/<lang>/og-data.json
+// 使い方: node tools/build-share.mjs  →  そのあと powershell -File tools/og.ps1 (-Lang en など) で画像を描く
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { LANGS, bundleFor } from './build-i18n.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -12,6 +15,7 @@ const SITE = 'https://nishikawa251.github.io/touhou-seikaku-shindan/';
 
 const data = fs.readFileSync(path.join(root, 'docs/data.js'), 'utf8');
 const chars = JSON.parse(data.match(/window\.TOHO_CHARS\s*=\s*(\[[\s\S]*?\]);/)[1]);
+const uiJa = JSON.parse(fs.readFileSync(path.join(root, 'tools/i18n/ui.ja.json'), 'utf8'));
 
 // style.css のグループ色(ライトテーマ)
 const COLORS = {
@@ -22,68 +26,87 @@ const COLORS = {
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
-const outDir = path.join(root, 'docs/s');
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
-fs.mkdirSync(path.join(root, 'docs/img/og'), { recursive: true });
+// 1つの言語ぶんを書き出す。lang = null が日本語
+function build(lang) {
+  const cfg = lang ? LANGS[lang] : null;
+  const b = lang ? bundleFor(lang) : null;
+  const ui = lang ? b.ui : uiJa;
+  const dir = cfg ? cfg.dir + '/' : '';
+  const htmlLang = cfg ? cfg.html : 'ja';
+  const outDir = path.join(root, 'docs', dir, 's');
+  const imgDir = path.join(root, 'docs/img/og', dir);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(imgDir, { recursive: true });
+  // 言語ごとの表示用の値
+  const view = c => (b ? { ...c, ...b.chars[c.id] } : c);
+  const typeName = m => (b ? b.types[m].name : L.TYPES[m].name);
+  const typeBlurb = m => (b ? b.types[m].blurb : L.TYPES[m].blurb);
+  const vars = { chars: chars.length, quickCount: L.QUICK_COUNT };
 
-const og = [];
-for (const c of chars) {
-  const t = L.TYPES[c.mbti];
-  // quick = ドパガキモードの結果用(s/<id>-q.html)。カード画像はスタンプ入りの <id>-q.jpg
-  for (const quick of [false, true]) {
-  const file = `${c.id}${quick ? '-q' : ''}`;
-  const title = quick ? `診断結果(ドパガキモード)は「${c.name}」(${c.mbti}・${t.name})` : `診断結果は「${c.name}」(${c.mbti}・${t.name})`;
-  const desc = quick
-    ? `${L.QUICK_COUNT}問で無理やり判定。絶対間違うぞ！ ${c.catch}。東方キャラ性格診断 ― 本気の36問なら16タイプ × ${chars.length}キャラの中から、あなたにいちばん近い東方キャラを見つける非公式ファン診断。`
-    : `${c.catch}。東方キャラ性格診断 ― 36問で16タイプ × ${chars.length}キャラの中から、あなたにいちばん近い東方キャラを見つける非公式ファン診断。`;
-  const html = `<!doctype html>
-<html lang="ja">
+  const og = [];
+  for (const c0 of chars) {
+    const c = view(c0);
+    const t = L.TYPES[c.mbti];
+    for (const quick of [false, true]) {
+      const file = `${c.id}${quick ? '-q' : ''}`;
+      const v = { ...vars, name: c.name, mbti: c.mbti, typeName: typeName(c.mbti), catch: c.catch };
+      const title = fill(ui[quick ? 'sharePage.ogTitleQuick' : 'sharePage.ogTitle'], v);
+      const desc = fill(ui[quick ? 'sharePage.descQuick' : 'sharePage.desc'], v);
+      const html = `<!doctype html>
+<html lang="${htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(c.name)} ― 東方キャラ性格診断</title>
+<title>${esc(fill(ui['sharePage.title'], v))}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="東方キャラ性格診断">
+<meta property="og:site_name" content="${esc(ui['index.og.siteName'])}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}img/og/${file}.jpg">
+<meta property="og:image" content="${SITE}img/og/${dir}${file}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="${SITE}s/${file}.html">
+<meta property="og:url" content="${SITE}${dir}s/${file}.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}img/og/${file}.jpg">
-<link rel="canonical" href="${SITE}#/c/${c.id}">
+<meta name="twitter:image" content="${SITE}img/og/${dir}${file}.jpg">
+<link rel="canonical" href="${SITE}${dir}#/c/${c.id}">
 <script>location.replace('../#/c/${c.id}');</script>
 <style>body{font-family:sans-serif;padding:24px;text-align:center}img{max-width:100%;height:auto}</style>
 </head>
 <body>
-<p><a href="../#/c/${c.id}">診断結果「${esc(c.name)}」のページへ</a></p>
-<img src="../img/og/${file}.jpg" alt="${esc(title)}" width="1200" height="630">
+<p><a href="../#/c/${c.id}">${esc(fill(ui['sharePage.link'], v))}</a></p>
+<img src="../${dir ? '../' : ''}img/og/${dir}${file}.jpg" alt="${esc(title)}" width="1200" height="630">
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(outDir, `${file}.html`), html);
+      fs.writeFileSync(path.join(outDir, `${file}.html`), html);
+    }
+    og.push({ id: c.id, name: c.name, mbti: c.mbti, typeName: typeName(c.mbti), catch: c.catch, traits: c.traits, desc: c.desc, typeBlurb: typeBlurb(c.mbti), color: COLORS[t.group].main, soft: COLORS[t.group].soft });
   }
-  og.push({ id: c.id, name: c.name, mbti: c.mbti, typeName: t.name, catch: c.catch, traits: c.traits, desc: c.desc, typeBlurb: t.blurb, color: COLORS[t.group].main, soft: COLORS[t.group].soft });
+  // og.ps1 は ASCII だけで書いてあるので、画像に描く文字はここから渡す
+  const labels = {
+    title: ui['og.title'],
+    pre: ui['og.pre'],
+    siteEyebrow: ui['og.siteEyebrow'],
+    siteMeta: fill(ui['og.siteMeta'], vars),
+    siteTitle: ui['og.siteTitle'],
+    siteSub: ui['og.siteSub'],
+    credit: ui['og.credit'],
+    credit2: ui['og.credit2'],
+    stampTitle: ui['og.stampTitle'],
+    stampSub: fill(ui['og.stampSub'], vars),
+  };
+  // 詳細版(説明文つき 1200x900)は日本語だけ。各言語はシンプル版とドパガキ版のみ(画像の量を抑える)
+  const meta = { site: SITE, lang: lang || 'ja', dir, font: cfg ? cfg.font : 'Zen Maru Gothic', full: !lang, labels, chars: og };
+  fs.writeFileSync(path.join(imgDir, 'og-data.json'), JSON.stringify(meta, null, 2) + '\n');
+  console.log(`${lang || 'ja'}: 共有ページ ${og.length} 件 × 2 を ${dir}s/ に、og-data.json を img/og/${dir} に書き出しました`);
 }
-// og.ps1 は ASCII だけで書いてあるので、画像に描く日本語はここから渡す
-const labels = {
-  title: '東方キャラ性格診断',
-  pre: 'あなたにいちばん近いのは',
-  siteEyebrow: '二次創作ファン診断',
-  siteMeta: `36問 × 16タイプ × ${chars.length}キャラ`,
-  siteTitle: '東方キャラ性格診断',
-  siteSub: 'あなたは幻想郷の誰に似てる？',
-  credit: 'イラスト: 粗茶',
-  credit2: '制作: @nishikawa_huton',
-  stampTitle: 'ドパガキモード判定',
-  stampSub: `${L.QUICK_COUNT}問で無理やり決めた。絶対間違ってるぞ！！`,
-};
-fs.writeFileSync(path.join(root, 'docs/img/og/og-data.json'), JSON.stringify({ site: SITE, labels, chars: og }, null, 2) + '\n');
-console.log(`共有ページ ${og.length} 件 × 2(通常・ドパガキ)を s/ に、og-data.json を img/og/ に書き出しました`);
+
+build(null);
+for (const lang of Object.keys(LANGS)) build(lang);

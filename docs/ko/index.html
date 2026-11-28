@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동방 캐릭터 성격 테스트 ― 당신은 환상향의 누구와 닮았나요?</title>
+<meta name="description" content="36문항으로 16타입 × 137명의 캐릭터. 나와 가장 닮은 동방Project 캐릭터를 찾아주는 비공식 팬 테스트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동방 캐릭터 성격 테스트">
+<meta property="og:title" content="동방 캐릭터 성격 테스트 ― 당신은 환상향의 누구와 닮았나요?">
+<meta property="og:description" content="36문항으로 16타입 × 137명의 캐릭터. 나와 가장 닮은 동방Project 캐릭터를 찾아주는 비공식 팬 테스트. 5문항으로 억지로 정해 버리는 대충 모드도 있어요.">
+<meta property="og:image" content="https://nishikawa251.github.io/touhou-seikaku-shindan/img/og/ko/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/">
+<link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/">
+<link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://nishikawa251.github.io/touhou-seikaku-shindan/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#cf2f6b">
+<link rel="stylesheet" href="../fonts/zen-maru-gothic.css">
+<link rel="stylesheet" href="../fonts/noto-sans-kr.css">
+<link rel="stylesheet" href="../style.css?v=202611291115">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/" aria-label="홈으로">
+    <span class="brand-mark" aria-hidden="true">東</span>
+    <span class="brand-text">동방 캐릭터<wbr> 성격 테스트</span>
+  </a>
+  <nav class="top-nav">
+    <a href="#/zukan">캐릭터 도감</a>
+    <select class="lang-select" aria-label="Language">
+      <option value="../" lang="ja">日本語</option>
+      <option value="../en/" lang="en">English</option>
+      <option value="../ko/" lang="ko" selected>한국어</option>
+      <option value="../zh-hans/" lang="zh-Hans">简体中文</option>
+      <option value="../zh-hant/" lang="zh-Hant">繁體中文</option>
+    </select>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <p>이 사이트는 개인이 만든 비공식 팬 테스트로, <a href="https://touhou-project.news/guideline/" target="_blank" rel="noopener">동방Project 2차 창작 가이드라인</a>의 범위 안에서 제작했습니다. 정식 MBTI® 검사가 아니라, 16타입이라는 발상을 빌려 온 놀이입니다.</p>
+  <p>캐릭터 일러스트: <a href="https://x.com/socha1980" target="_blank" rel="noopener">粗茶</a> / 성격 참고: <a href="https://dic.pixiv.net/a/%E6%9D%B1%E6%96%B9Project%E3%81%AE%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9" target="_blank" rel="noopener">pixiv 백과사전 「동방Project의 등장인물」</a> (소개문은 각 문서를 바탕으로 요약한 것입니다)</p>
+  <p>제작: <a href="https://x.com/nishikawa_huton" target="_blank" rel="noopener">@nishikawa_huton</a> / 캐릭터 소개 기사: <a href="https://touhougarakuta.com/index_interview/weekly_tohochara/" target="_blank" rel="noopener">주간 동방 캐릭터(동방 가라쿠타 총지)</a></p>
+  <p class="tech">사용 기술: GitHub Pages(호스팅) / <a href="https://fonts.google.com/specimen/Zen+Maru+Gothic" target="_blank" rel="noopener">Zen Maru Gothic</a> / <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto Sans KR</a>(글꼴. SIL Open Font License 1.1, 이 사이트에서 직접 배포) / <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>(접속 통계. 쿠키나 개인을 특정하는 정보는 사용하지 않습니다) / 외부 라이브러리 없는 HTML·CSS·JavaScript</p>
+</footer>
+
+<dialog id="detail" class="detail" aria-label="캐릭터 상세 정보"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>window.GOATCOUNTER_SITE = 'nishikawa251'; window.TOHO_ROOT = '../';</script>
+<script src="../data.js?v=202611291115"></script>
+<script src="../logic.js?v=202611291115"></script>
+<script src="../i18n/ko.js?v=202611291115"></script>
+<script src="../app.js?v=202611291115"></script>
+</body>
+</html>

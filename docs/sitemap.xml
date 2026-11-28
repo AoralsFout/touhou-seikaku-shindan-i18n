@@ -1,4 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/</loc><changefreq>weekly</changefreq></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/</loc><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/"/>
+  </url>
+  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/en/</loc><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/"/>
+  </url>
+  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/ko/</loc><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/"/>
+  </url>
+  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/</loc><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/"/>
+  </url>
+  <url><loc>https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/</loc><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nishikawa251.github.io/touhou-seikaku-shindan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nishikawa251.github.io/touhou-seikaku-shindan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nishikawa251.github.io/touhou-seikaku-shindan/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nishikawa251.github.io/touhou-seikaku-shindan/zh-hant/"/>
+  </url>
 </urlset>

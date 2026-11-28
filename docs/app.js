@@ -9,6 +9,25 @@
   const toastEl = document.getElementById('toast');
   // 共有用の絶対 URL(ローカルで開いたときも公開サイトの URL を共有する)
   const SITE = 'https://nishikawa251.github.io/touhou-seikaku-shindan/';
+  // 言語。docs/<lang>/index.html が window.TOHO_I18N(翻訳の束。tools/build-i18n.mjs が生成)と
+  // window.TOHO_ROOT('../')を置く。日本語(docs/ 直下)はどちらもなし。
+  const I18N = window.TOHO_I18N || null;
+  const LANG = I18N ? I18N.lang : 'ja';
+  const LANG_DIR = I18N ? I18N.dir + '/' : '';
+  const ROOT = window.TOHO_ROOT || '';
+  const fill = (str, vars) => (vars ? String(str).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : String(str));
+  // UI の文言。翻訳があればそれ、なければコード中の日本語
+  const t = (key, ja, vars) => fill(I18N && I18N.ui && I18N.ui[key] != null ? I18N.ui[key] : ja, vars);
+  // 翻訳の束をデータに当てる(質問・軸・選択肢・タイプ・グループ・キャラ)。ふりがなは日本語だけ
+  if (I18N) {
+    L.QUESTIONS.forEach((q, i) => { if (I18N.questions[i]) q.text = I18N.questions[i]; });
+    L.AXES.forEach((a, i) => { const x = I18N.axes[i]; if (x) { a.negLabel = x.neg; a.posLabel = x.pos; a.negDesc = x.negDesc; a.posDesc = x.posDesc; } });
+    L.CHOICES.forEach((c, i) => { if (I18N.choices[i]) c.label = I18N.choices[i]; });
+    Object.entries(I18N.types).forEach(([k, v]) => { if (L.TYPES[k]) { L.TYPES[k].name = v.name; L.TYPES[k].blurb = v.blurb; } });
+    Object.entries(I18N.groups).forEach(([k, v]) => { if (L.GROUPS[k]) { L.GROUPS[k].name = v.name; L.GROUPS[k].note = v.note; } });
+    CHARS.forEach(c => { const x = I18N.chars[c.id]; if (x) { c.name = x.name; c.catch = x.catch; c.traits = x.traits; c.desc = x.desc; c.kana = ''; c.ruby = null; } });
+  }
+  const workLabel = w => (I18N && I18N.works && I18N.works[w]) || w;
 
   // ---------- 解析(GoatCounter) ----------
   // index.html の window.GOATCOUNTER_SITE にサイトコードがあるときだけ読み込む。cookie は使わない。
@@ -30,15 +49,16 @@
   }
   // ハッシュ → 計測用のパス(/, /quiz, /quiz-quick, /result, /result-quick, /zukan, /c/<id>)
   const pageOf = h => {
-    if (!h || h === '#/') return '/';
+    const pre = I18N ? '/' + I18N.dir : '';
+    if (!h || h === '#/') return pre + '/';
     const p = h.replace(/^#\//, '');
-    return '/' + (p.startsWith('c/') ? p : p.split('/')[0]);
+    return pre + '/' + (p.startsWith('c/') ? p : p.split('/')[0]);
   };
 
   // 診断モード。full = 36問、quick = ドパガキモード(5問)
   const MODES = {
-    full: { key: 'toho-seikaku-answers-v1', count: L.QUESTIONS.length, quiz: '#/quiz', result: '#/result', label: '36問' },
-    quick: { key: 'toho-seikaku-quick-v1', count: L.QUICK_COUNT, quiz: '#/quiz-quick', result: '#/result-quick', label: `ドパガキモード(${L.QUICK_COUNT}問)` },
+    full: { key: 'toho-seikaku-answers-v1', count: L.QUESTIONS.length, quiz: '#/quiz', result: '#/result', label: t('mode.full.name', '36問') },
+    quick: { key: 'toho-seikaku-quick-v1', count: L.QUICK_COUNT, quiz: '#/quiz-quick', result: '#/result-quick', label: t('mode.quick.label', 'ドパガキモード({count}問)', { count: L.QUICK_COUNT }) },
   };
   let mode = 'full';
   let answers = new Array(L.QUESTIONS.length).fill(null);
@@ -52,7 +72,7 @@
 
   // ---------- 小物 ----------
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const portrait = (c, cls = '') => `<img class="portrait ${cls}" src="img/chars/${c.id}.webp" alt="" width="200" height="250" loading="lazy">`;
+  const portrait = (c, cls = '') => `<img class="portrait ${cls}" src="${ROOT}img/chars/${c.id}.webp" alt="" width="200" height="250" loading="lazy">`;
   const newSeed = () => Math.floor(Math.random() * 0x7fffffff);
   // {漢字|よみ} → <ruby>漢字<rt>よみ</rt></ruby>(エスケープ済みの文字列に対して行う)
   const ruby = s => esc(s).replace(/\{([^|{}]+)\|([^}]+)\}/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>');
@@ -65,17 +85,17 @@
   // 主な登場原作
   const WORK_URLS = window.TOHO_WORK_URLS || {};
   // リンク先ごとのツールチップ
-  const workLinkTitle = u => (/steampowered/.test(u) ? 'Steam のページへ'
-    : /kadokawa\.co\.jp/.test(u) ? 'KADOKAWA の紹介ページへ'
-    : /bookwalker\.jp/.test(u) ? 'BOOK☆WALKER のページへ'
-    : /hakurei-sukeikai/.test(u) ? '東方やおよろず商店のページへ'
-    : /ichijinsha\.co\.jp/.test(u) ? '一迅社の紹介ページへ'
-    : '販売ページへ');
+  const workLinkTitle = u => (/steampowered/.test(u) ? t('result.garakuta.linkTitle.steam', 'Steam のページへ')
+    : /kadokawa\.co\.jp/.test(u) ? t('result.garakuta.linkTitle.kadokawa', 'KADOKAWA の紹介ページへ')
+    : /bookwalker\.jp/.test(u) ? t('result.garakuta.linkTitle.bookwalker', 'BOOK☆WALKER のページへ')
+    : /hakurei-sukeikai/.test(u) ? t('result.garakuta.linkTitle.yaoyorozu', '東方やおよろず商店のページへ')
+    : /ichijinsha\.co\.jp/.test(u) ? t('result.garakuta.linkTitle.ichijinsha', '一迅社の紹介ページへ')
+    : t('result.garakuta.linkTitle.default', '販売ページへ'));
   const workChip = w => (WORK_URLS[w]
-    ? `<a class="work link" href="${esc(WORK_URLS[w])}" target="_blank" rel="noopener" title="${workLinkTitle(WORK_URLS[w])}">${esc(w)}</a>`
-    : `<span class="work">${esc(w)}</span>`);
+    ? `<a class="work link" href="${esc(WORK_URLS[w])}" target="_blank" rel="noopener" title="${workLinkTitle(WORK_URLS[w])}">${esc(workLabel(w))}</a>`
+    : `<span class="work">${esc(workLabel(w))}</span>`);
   const worksLine = c => (c.works && c.works.length
-    ? `<p class="works"><span class="works-label">主な登場原作</span>${c.works.map(workChip).join('')}</p>`
+    ? `<p class="works"><span class="works-label">${t('result.works.label', '主な登場原作')}</span>${c.works.map(workChip).join('')}</p>`
     : '');
 
   function save() {
@@ -109,7 +129,7 @@
     return L.AXES.map((a, i) => `
       <div class="axis${a.main ? '' : ' axis-sub'}">
         <span class="axis-label neg${(user ? user[i] : chara[i]) < 0 ? ' on' : ''}">${a.neg ? `<b>${a.neg}</b> ` : ''}${a.negLabel}</span>
-        <span class="axis-track" role="img" aria-label="${a.negLabel}と${a.posLabel}の間。${user ? 'あなたは' + Math.round(user[i] * 100) + (dice.includes(i) ? '(サイコロで決定)' : '') : ''}${user && chara ? '、' : ''}${chara ? 'キャラは' + Math.round(chara[i] * 100) : ''}">
+        <span class="axis-track" role="img" aria-label="${esc(t('axis.aria', '{neg}と{pos}の間。{values}', { neg: a.negLabel, pos: a.posLabel, values: [user ? t('axis.aria.you', 'あなたは{n}', { n: Math.round(user[i] * 100) }) + (dice.includes(i) ? t('axis.aria.diceMark', '(サイコロで決定)') : '') : '', chara ? t('axis.aria.chara', 'キャラは{n}', { n: Math.round(chara[i] * 100) }) : ''].filter(Boolean).join(t('axis.aria.join', '、')) }))}">
           <span class="axis-mid"></span>
           ${chara ? `<span class="axis-dot chara" style="left:${pct(chara[i])}"></span>` : ''}
           ${user ? (dice.includes(i)
@@ -133,7 +153,7 @@
   function traitTags(c) {
     const subs = subTags(c.v);
     return `<div class="tags">${c.traits.map(x => `<span class="tag strong">${esc(x)}</span>`).join('')}${subs
-      ? `<span class="tags-sub"><span class="tags-sub-label">サブ</span>${subs}</span>` : ''}</div>`;
+      ? `<span class="tags-sub"><span class="tags-sub-label">${esc(t('axis.tag.sub', 'サブ'))}</span>${subs}</span>` : ''}</div>`;
   }
 
   function typeBadge(mbti, big) {
@@ -150,15 +170,15 @@
 
   // ---------- 診断で選ばれた割合(docs/stats.json。tools/stats.mjs が GoatCounter から集計) ----------
   let STATS = null;
-  const statsReady = fetch(`stats.json?t=${Math.floor(Date.now() / 3600000)}`)
+  const statsReady = fetch(`${ROOT}stats.json?t=${Math.floor(Date.now() / 3600000)}`)
     .then(r => (r.ok ? r.json() : null))
     .then(s => { STATS = s && s.total > 0 ? s : null; return STATS; })
     .catch(() => null);
   const pickRate = id => (STATS ? ((STATS.chars[id] || 0) / STATS.total) * 100 : null);
   const fmtPct = p => (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p > 0 ? p.toFixed(2) : '0');
   const statsDate = () => (STATS ? STATS.updated.replace(/^\d{4}-(\d{2})-(\d{2})$/, (_, m, d) => `${+m}/${+d}`) : '');
-  const pickBadge = id => { const p = pickRate(id); return p === null ? '' : `<span class="tile-pct" title="診断結果に出た割合">${fmtPct(p)}%</span>`; };
-  const pickLine = id => { const p = pickRate(id); return p === null ? '' : `<p class="stat">診断で選ばれた割合: <b>${fmtPct(p)}%</b> <small>(${(STATS.chars[id] || 0).toLocaleString()}回 ／ 全${STATS.total.toLocaleString()}回、${statsDate()}時点)</small></p>`; };
+  const pickBadge = id => { const p = pickRate(id); return p === null ? '' : `<span class="tile-pct" title="${esc(t('stats.badgeTitle', '診断結果に出た割合'))}">${fmtPct(p)}%</span>`; };
+  const pickLine = id => { const p = pickRate(id); return p === null ? '' : `<p class="stat">${t('stats.line', '診断で選ばれた割合: <b>{pct}%</b> <small>({n}回 ／ 全{total}回、{date}時点)</small>', { pct: fmtPct(p), n: (STATS.chars[id] || 0).toLocaleString(), total: STATS.total.toLocaleString(), date: statsDate() })}</p>`; };
   // 図鑑を描いたあとに stats が届いたら、タイルに割合を足す
   function fillPickRates() {
     if (!STATS) return;
@@ -167,21 +187,23 @@
       tile.insertAdjacentHTML('beforeend', pickBadge(tile.dataset.char));
     });
     const note = app.querySelector('#zukan-stats-note');
-    if (note) note.textContent = ` 数字は診断結果に出た割合(全${STATS.total.toLocaleString()}回、${statsDate()}時点)。`;
+    if (note) note.textContent = ' ' + t('stats.note', '数字は診断結果に出た割合(全{total}回、{date}時点)。', { total: STATS.total.toLocaleString(), date: statsDate() });
   }
 
   // スペルカード風のタイプ名。グループ名(知略の者たち → 知略)を冠にして 知略「型破りの仕掛け人」
   function spellName(mbti) {
-    const t = L.TYPES[mbti];
-    const g = L.GROUPS[t.group].name.replace(/の者たち$/, '');
-    return `${esc(g)}「${esc(t.name)}」`;
+    const tp = L.TYPES[mbti];
+    const suf = t('result.groupSuffixStrip', 'の者たち');
+    const gName = L.GROUPS[tp.group].name;
+    const g = suf && gName.endsWith(suf) ? gName.slice(0, -suf.length) : gName;
+    return t('result.spell', '{group}「{typeName}」', { group: esc(g), typeName: esc(tp.name) });
   }
   // 一致度を10発の弾で。満タン=100%
   function matchBullets(sim, quick, spreadN = 1) {
     const full = Math.floor(sim / 10);
     const half = sim % 10 >= 5 ? 1 : 0;
     const dots = Array.from({ length: 10 }, (_, i) => `<i class="${i < full ? 'on' : (i === full && half ? 'half' : '')}"></i>`).join('');
-    return `<p class="match" aria-label="一致度 ${sim}%"><span class="bullets" aria-hidden="true">${dots}</span><b>${sim}%</b><span>一致${quick ? "(たぶん)" : ""}</span>${spreadN > 1 ? `<small class="spread">同率の${spreadN}人から</small>` : ""}</p>`;
+    return `<p class="match" aria-label="${esc(t('result.match.aria', '一致度 {sim}%', { sim }))}"><span class="bullets" aria-hidden="true">${dots}</span><b>${sim}%</b><span>${t('result.match', '一致')}${quick ? t('result.match.maybe', '(たぶん)') : ""}</span>${spreadN > 1 ? `<small class="spread">${t('result.match.spread', '同率の{n}人から', { n: spreadN })}</small>` : ""}</p>`;
   }
 
   // 折りたたみ(見出しボタン + 開閉アニメーションする中身)
@@ -227,11 +249,11 @@
       </svg>
       <div class="spot a"></div><div class="spot b"></div>
       <div class="reveal-stage">
-        <img class="reveal-img morph" src="img/chars/${c.id}.webp" alt="" width="200" height="250">
-        <p class="reveal-text">あなたのキャラクターは<span class="dots"><i>.</i><i>.</i><i>.</i></span>？</p>
+        <img class="reveal-img morph" src="${ROOT}img/chars/${c.id}.webp" alt="" width="200" height="250">
+        <p class="reveal-text">${t('reveal.title', 'あなたのキャラクターは<span class="dots"><i>.</i><i>.</i><i>.</i></span>？')}</p>
         <p class="reveal-name"></p>
       </div>
-      <button type="button" class="reveal-skip">スキップ</button>`;
+      <button type="button" class="reveal-skip">${esc(t('reveal.skip', 'スキップ'))}</button>`;
     document.body.appendChild(el);
     document.body.classList.add('no-scroll');
     const turb = el.querySelector('feTurbulence');
@@ -261,7 +283,7 @@
     timers.push(setTimeout(() => {
       el.classList.add('shine');
       el.querySelector('.reveal-name').textContent = c.name;
-      el.querySelector('.reveal-text').textContent = 'あなたのキャラクターは';
+      el.querySelector('.reveal-text').textContent = t('reveal.titleDone', 'あなたのキャラクターは');
     }, 3000));
     timers.push(setTimeout(finish, 4600));
     el.querySelector('.reveal-skip').addEventListener('click', finish);
@@ -271,7 +293,7 @@
   function charHead(c, mbti, extra = '', big = false) {
     return `
       <div class="result-head">
-        <img class="card-img" src="img/chars/${c.id}.webp" alt="${esc(c.name)}のイラスト" width="200" height="250">
+        <img class="card-img" src="${ROOT}img/chars/${c.id}.webp" alt="${esc(t('result.cardImg.alt', '{name}のイラスト', { name: c.name }))}" width="200" height="250">
         <div class="result-main">
           ${typeBadge(mbti, big)}
           ${extra}
@@ -285,20 +307,21 @@
     const has = !!c.g;
     return `
       <a class="btn garakuta" href="${has ? c.g : GARAKUTA_INDEX}" target="_blank" rel="noopener">
-        <span class="garakuta-eyebrow">このキャラが登場する創作を見てみよう！</span>
-        <span class="garakuta-title">東方我楽多叢誌「週刊東方キャラクター」${has ? `の${esc(c.name)}のページへ` : 'の一覧へ'}</span>
+        <span class="garakuta-eyebrow">${esc(t('result.garakuta.eyebrow', 'このキャラが登場する創作を見てみよう！'))}</span>
+        <span class="garakuta-title">${has ? t('result.garakuta.titleChar', '東方我楽多叢誌「週刊東方キャラクター」の{name}のページへ', { name: esc(c.name) }) : t('result.garakuta.titleIndex', '東方我楽多叢誌「週刊東方キャラクター」の一覧へ')}</span>
       </a>`;
   }
 
   // ---------- 共有 ----------
   // ドパガキモードの結果は s/<id>-q.html(カード画像がスタンプ入り)を共有する
-  const shareUrl = id => `${SITE}s/${id}${isQuickShare() ? '-q' : ''}.html`;
-  const HASHTAG = '#東方キャラ性格診断';
+  const shareUrl = id => `${SITE}${LANG_DIR}s/${id}${isQuickShare() ? '-q' : ''}.html`;
+  const HASHTAG = t('share.hashtag', '#東方キャラ性格診断');
   // 投稿本文。1行目(結果)と2行目(一致度・キャッチ)の間に URL を挟む
   function shareText(c, mbti, sim, quick) {
-    const t = L.TYPES[mbti];
-    const head = `東方キャラ性格診断の結果は「${c.name}」でした。`;
-    const detail = `一致度 ${sim}%${quick ? `(ドパガキモード・${L.QUICK_COUNT}問で無理やり判定)` : ''} ― ${c.catch}(${mbti}・${t.name})`;
+    const tp = L.TYPES[mbti];
+    const head = t('share.text.head', '東方キャラ性格診断の結果は「{name}」でした。', { name: c.name });
+    const quickNote = quick ? t('share.text.quickNote', '(ドパガキモード・{quickCount}問で無理やり判定)', { quickCount: L.QUICK_COUNT }) : '';
+    const detail = t('share.text.detail', '一致度 {sim}%{quickNote} ― {catch}({mbti}・{typeName})', { sim, quickNote, catch: c.catch, mbti, typeName: tp.name });
     return { head, detail };
   }
   // X への投稿と「文章をコピー」の形: 結果 / URL / 空行 / 一致度 / ハッシュタグ
@@ -313,7 +336,7 @@ ${t.detail}
 ${HASHTAG}`;
   // 画像の種類。'' = シンプル(1200x630)、'-full' = 説明文つきの詳細版(1200x900)
   const shareKind = () => app.dataset.shareKind || '';
-  const shareImageSrc = (id, kind) => `img/og/${id}${kind}.jpg`;
+  const shareImageSrc = (id, kind) => `${ROOT}img/og/${LANG_DIR}${id}${kind}.jpg`;
   function sharePanel(c, text) {
     const x = `https://twitter.com/intent/tweet?text=${encodeURIComponent(postText(text, c.id))}`;
     // Bluesky は本文だけ渡す(URL は本文中のものがリンクになる)。LINE は URL スキームで本文を渡す(ハッシュタグは付けない)
@@ -324,33 +347,38 @@ ${shareUrl(c.id)}
 ${text.detail}`)}`;
     const canFiles = !!(navigator.canShare && navigator.share);
     return `
-      <button type="button" class="btn primary share-toggle" data-toggle="share-body" aria-expanded="false" aria-controls="share-body">結果をシェア <span class="dd-arrow" aria-hidden="true">▾</span></button>
+      <button type="button" class="btn primary share-toggle" data-toggle="share-body" aria-expanded="false" aria-controls="share-body">${t('result.share.toggle', '結果をシェア <span class="dd-arrow" aria-hidden="true">▾</span>')}</button>
       <div class="collapse share" id="share-body">
         <div class="collapse-inner share-body">
-          <div class="share-kind" role="radiogroup" aria-label="画像の種類">
-            <button type="button" class="kind selected" data-kind="" aria-pressed="true">シンプル</button>
-            <button type="button" class="kind" data-kind="-full" aria-pressed="false">詳細(説明文つき)</button>
-          </div>
+          ${LANG === 'ja' ? `<div class="share-kind" role="radiogroup" aria-label="${esc(t('result.share.kind.aria', '画像の種類'))}">
+            <button type="button" class="kind selected" data-kind="" aria-pressed="true">${esc(t('result.share.kind.simple', 'シンプル'))}</button>
+            <button type="button" class="kind" data-kind="-full" aria-pressed="false">${esc(t('result.share.kind.full', '詳細(説明文つき)'))}</button>
+          </div>` : ''}
           <div class="share-row">
-            <a class="btn primary" data-sns="x" href="${x}" target="_blank" rel="noopener">Xに投稿</a>
-            <a class="btn bsky" data-sns="bluesky" href="${bsky}" target="_blank" rel="noopener">Blueskyに投稿</a>
-            <a class="btn line" data-sns="line" href="${line}" target="_blank" rel="noopener">LINEで送る</a>
-            ${canFiles ? '<button type="button" class="btn" data-act="share-image">画像を共有</button>' : ''}
-            <a class="btn" id="share-dl" href="${shareImageSrc(c.id, '')}" download="toho-${c.id}.jpg">画像を保存</a>
-            <button type="button" class="btn" data-act="copy-link">リンクをコピー</button>
-            <button type="button" class="btn ghost" data-act="copy">文章をコピー</button>
+            <a class="btn primary" data-sns="x" href="${x}" target="_blank" rel="noopener">${esc(t('result.share.x', 'Xに投稿'))}</a>
+            <a class="btn bsky" data-sns="bluesky" href="${bsky}" target="_blank" rel="noopener">${esc(t('result.share.bluesky', 'Blueskyに投稿'))}</a>
+            <a class="btn line" data-sns="line" href="${line}" target="_blank" rel="noopener">${esc(t('result.share.line', 'LINEで送る'))}</a>
+            ${canFiles ? `<button type="button" class="btn" data-act="share-image">${esc(t('result.share.image', '画像を共有'))}</button>` : ''}
+            <a class="btn" id="share-dl" href="${shareImageSrc(c.id, '')}" download="toho-${c.id}.jpg">${esc(t('result.share.saveImage', '画像を保存'))}</a>
+            <button type="button" class="btn" data-act="copy-link">${esc(t('result.share.copyLink', 'リンクをコピー'))}</button>
+            <button type="button" class="btn ghost" data-act="copy">${esc(t('result.share.copyText', '文章をコピー'))}</button>
           </div>
-          <img class="share-preview" id="share-preview" src="${shareImageSrc(c.id, '')}" alt="共有用の画像" loading="lazy">
-          <p class="note">リンクを貼ると、X・Discord・LINE などではシンプル版の画像つきカードが表示されます。詳細版は「画像を共有」か「画像を保存」で投稿に添えてください。${isQuickShare() ? 'ドパガキモードの結果なので、リンクのカードも共有・保存する画像も「ドパガキモード判定」のスタンプ入りになります。' : ''}</p>
+          <img class="share-preview" id="share-preview" src="${shareImageSrc(c.id, '')}" alt="${esc(t('result.share.preview.alt', '共有用の画像'))}" loading="lazy">
+          <p class="note">${t('result.share.note', 'リンクを貼ると、X・Discord・LINE などではシンプル版の画像つきカードが表示されます。詳細版は「画像を共有」か「画像を保存」で投稿に添えてください。')}${isQuickShare() ? t('result.share.noteQuick', 'ドパガキモードの結果なので、リンクのカードも共有・保存する画像も「ドパガキモード判定」のスタンプ入りになります。') : ''}</p>
         </div>
       </div>`;
   }
   // ドパガキモードの結果は、共有画像に「ドパガキモード判定」のスタンプを押す(ブラウザ上で合成)
   const isQuickShare = () => app.dataset.shareQuick === '1';
   const stampCache = new Map(); // `${id}${kind}` → { blob, url }
+  // スタンプの文字のフォント(言語ごとに読める書体へ)
+  const STAMP_FONT = LANG === 'ko' ? '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif'
+    : LANG === 'zh-Hans' ? '"PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif'
+    : LANG === 'zh-Hant' ? '"PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif'
+    : '"Zen Maru Gothic", "Yu Gothic UI", "Meiryo", sans-serif';
   function drawStamp(ctx, W) {
     // 右カラムの下の空き(タグの下、URL の上)に、右端を軸に少し傾けて置く
-    const lines = [['ドパガキモード判定', 30], [`${L.QUICK_COUNT}問で無理やり決めた。絶対間違ってるぞ！！`, 17]];
+    const lines = [[t('stamp.title', 'ドパガキモード判定'), 30], [t('stamp.sub', '{quickCount}問で無理やり決めた。絶対間違ってるぞ！！', { quickCount: L.QUICK_COUNT }), 17]];
     const pad = 14, gap = 6;
     const boxW = 420, boxH = pad * 2 + lines[0][1] + gap + lines[1][1];
     ctx.save();
@@ -365,7 +393,7 @@ ${text.detail}`)}`;
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     let y = pad;
     for (const [t, size] of lines) {
-      ctx.font = `700 ${size}px "Zen Maru Gothic", "Yu Gothic UI", "Meiryo", sans-serif`;
+      ctx.font = `700 ${size}px ${STAMP_FONT}`;
       ctx.fillText(t, -boxW / 2, y);
       y += size + gap;
     }
@@ -432,12 +460,12 @@ ${text.detail}`)}`;
       await navigator.share({ text: shareSheetText(text), url: shareUrl(id) });
     } catch (e) {
       if (e && e.name === 'AbortError') return;
-      toast('この環境では共有できないので、画像を保存してください');
+      toast(t('toast.shareFailed', 'この環境では共有できないので、画像を保存してください'));
     }
   }
   function copy(text, okMsg) {
     const ok = () => toast(okMsg);
-    const ng = () => toast('コピーできませんでした');
+    const ng = () => toast(t('toast.copyFailed', 'コピーできませんでした'));
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ng);
     else ng();
   }
@@ -485,36 +513,36 @@ ${text.detail}`)}`;
     const picks = CHARS.slice().sort(() => Math.random() - 0.5).slice(0, 18);
     app.innerHTML = `
       <section class="hero">
-        <h1>あなたは幻想郷の<br>誰に似てる？</h1>
-        <p class="lede">${L.QUESTIONS.length}の質問に答えると、あなたの性格を16タイプ×4つのサブ軸に絞り込んで診断。<strong>${CHARS.length}人</strong>の東方キャラクターの中から一番近いのは誰かを導き出します。</p>
-        <button type="button" class="note update" data-act="updates" aria-haspopup="dialog">${esc(UPDATE_NOTE)}<span class="update-more">更新履歴 ›</span></button>
+        <h1>${t('home.heading', 'あなたは幻想郷の<br>誰に似てる？')}</h1>
+        <p class="lede">${t('home.lede', '{count}の質問に答えると、あなたの性格を16タイプ×4つのサブ軸に絞り込んで診断。<br><strong>{chars}人</strong>の東方キャラクターの中から一番近いのは誰かを導き出します。', { count: L.QUESTIONS.length, chars: CHARS.length })}</p>
         <div class="cta">
-          <button type="button" class="btn primary" data-act="start">${inProgress ? '最初からはじめる' : '診断をはじめる'}</button>
-          ${inProgress ? '<button type="button" class="btn" data-act="resume">続きから</button>' : ''}
-          ${hasResult ? '<a class="btn" href="#/result">前回の結果を見る</a>' : ''}
-          <a class="btn ghost" href="#/zukan">キャラ図鑑を見る</a>
+          <button type="button" class="btn primary" data-act="start">${inProgress ? esc(t('home.startOver', '最初からはじめる')) : esc(t('home.start', '診断をはじめる'))}</button>
+          ${inProgress ? `<button type="button" class="btn" data-act="resume">${esc(t('home.resume', '続きから'))}</button>` : ''}
+          ${hasResult ? `<a class="btn" href="#/result">${esc(t('home.lastResult', '前回の結果を見る'))}</a>` : ''}
+          <a class="btn ghost" href="#/zukan">${esc(t('home.zukan', 'キャラ図鑑を見る'))}</a>
         </div>
-        <p class="hint">所要時間は5分ほど。深く考えず、直感で答えるのがおすすめです。</p>
+        <p class="hint">${t('home.hint', '所要時間は5分ほど。深く考えず、直感で答えるのがおすすめです。')}</p>
         <div class="dopa">
           <div class="dopa-text">
-            <b>ドパガキモード</b>
-            <span>${L.QUESTIONS.length}問は多い!? それならたったの${L.QUICK_COUNT}問で無理やり決めちゃうぞ! 足りない分はサイコロで決めます。<strong>結果は絶対間違ってるぞ！！</strong></span>
+            <b>${esc(t('home.quick.title', 'ドパガキモード'))}</b>
+            <span>${t('home.quick.desc', '{count}問は多い!? それならたったの{quickCount}問で無理やり決めちゃうぞ! 足りない分はサイコロで決めます。<strong>結果は絶対間違ってるぞ！！</strong>', { count: L.QUESTIONS.length, quickCount: L.QUICK_COUNT })}</span>
           </div>
           <div class="cta">
-            <button type="button" class="btn dopa-btn" data-act="start-quick">${L.QUICK_COUNT}問で決める</button>
-            ${hasQuick ? '<a class="btn ghost" href="#/result-quick">前回のドパガキ結果</a>' : ''}
+            <button type="button" class="btn dopa-btn" data-act="start-quick">${esc(t('home.quick.start', '{quickCount}問で決める', { quickCount: L.QUICK_COUNT }))}</button>
+            ${hasQuick ? `<a class="btn ghost" href="#/result-quick">${esc(t('home.quick.last', '前回のドパガキ結果'))}</a>` : ''}
           </div>
         </div>
       </section>
       <div class="wall">${picks.map(c => `<button type="button" class="wall-item" data-char="${c.id}" aria-label="${esc(c.name)}">${portrait(c)}</button>`).join('')}</div>
       <section class="how">
-        <h2>診断のしくみ</h2>
+        <h2>${esc(t('home.how.heading', '診断のしくみ'))}</h2>
         <ol class="steps">
-          <li><b>基本の4軸</b>外向/内向・直観/感覚・思考/感情・計画/気まま の向きで、16タイプのどれかに決まります。</li>
-          <li><b>サブの4軸</b>泰然/繊細・策士/素直・好戦/温和・老成/無邪気 で、同じタイプの中をさらに細かく見ます。</li>
-          <li><b>いちばん近い一人</b>そのタイプに属するキャラのうち、8軸の位置があなたに最も近い一人が結果になります。</li>
+          <li>${t('home.how.main', '<b>基本の4軸</b>外向/内向・直観/感覚・思考/感情・計画/気まま の向きで、16タイプのどれかに決まります。')}</li>
+          <li>${t('home.how.sub', '<b>サブの4軸</b>泰然/繊細・策士/素直・好戦/温和・老成/無邪気 で、同じタイプの中をさらに細かく見ます。')}</li>
+          <li>${t('home.how.best', '<b>いちばん近い一人</b>そのタイプに属するキャラのうち、8軸の位置があなたに最も近い一人が結果になります。')}</li>
         </ol>
-      </section>`;
+      </section>
+      ${LANG === 'ja' ? `<section class="updates-home"><button type="button" class="note update" data-act="updates" aria-haspopup="dialog">${esc(UPDATE_NOTE)}<span class="update-more">更新履歴 ›</span></button></section>` : ''}`;
   }
 
   // ---------- 設問 ----------
@@ -539,12 +567,12 @@ ${text.detail}`)}`;
     const quick = mode === 'quick';
     app.innerHTML = `
       <section class="quiz">
-        ${quick ? `<p class="dopa-banner"><b>ドパガキモード</b>ランダムな${L.QUICK_COUNT}問で無理やり決めます。絶対間違ってるぞ！！</p>` : ''}
+        ${quick ? `<p class="dopa-banner">${t('quiz.dopaBanner', '<b>ドパガキモード</b>ランダムな{quickCount}問で無理やり決めます。絶対間違ってるぞ！！', { quickCount: L.QUICK_COUNT })}</p>` : ''}
         <div class="progress">
-          <span class="progress-num">Q <b>${qIndex + 1}</b> / ${total}</span>
-          <span class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="回答済み"><span style="width:${(done / total * 100).toFixed(1)}%"></span></span>
+          <span class="progress-num">${t('quiz.progress', 'Q <b>{n}</b> / {total}', { n: qIndex + 1, total })}</span>
+          <span class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${esc(t('quiz.progress.aria', '回答済み'))}"><span style="width:${(done / total * 100).toFixed(1)}%"></span></span>
         </div>
-        <h1 class="question" id="q-text" lang="ja">${ruby(q.text)}</h1>
+        <h1 class="question" id="q-text" lang="${LANG}">${ruby(q.text)}</h1>
         <div class="choices" role="radiogroup" aria-labelledby="q-text">
           ${L.CHOICES.map((c, i) => `
             <button type="button" class="choice${answers[qIndex] === c.value ? ' selected' : ''}" role="radio" aria-checked="${answers[qIndex] === c.value}" data-value="${c.value}">
@@ -552,9 +580,9 @@ ${text.detail}`)}`;
             </button>`).join('')}
         </div>
         <div class="quiz-nav">
-          <button type="button" class="btn ghost" data-act="prev" ${qIndex === 0 ? 'disabled' : ''}>← 前の質問</button>
-          ${typeof answers[qIndex] === 'number' && qIndex < total - 1 ? '<button type="button" class="btn ghost" data-act="next">次へ →</button>' : ''}
-          ${isComplete(answers) ? `<a class="btn primary" href="${M().result}">結果を見る</a>` : ''}
+          <button type="button" class="btn ghost" data-act="prev" ${qIndex === 0 ? 'disabled' : ''}>${esc(t('quiz.back', '← 前の質問'))}</button>
+          ${typeof answers[qIndex] === 'number' && qIndex < total - 1 ? `<button type="button" class="btn ghost" data-act="next">${esc(t('quiz.next', '次へ →'))}</button>` : ''}
+          ${isComplete(answers) ? `<a class="btn primary" href="${M().result}">${esc(t('quiz.seeResult', '結果を見る'))}</a>` : ''}
         </div>
       </section>`;
   }
@@ -580,7 +608,7 @@ ${text.detail}`)}`;
     else user = L.score(answers);
     const r = L.spread(L.match(user, CHARS), user);
     const c = r.best;
-    const t = L.TYPES[r.type];
+    const tp = L.TYPES[r.type];
     const sim = L.similarity(r.d);
     const mates = r.sameType.slice(0, 4);
     const near = r.others.slice(0, 4);
@@ -592,13 +620,13 @@ ${text.detail}`)}`;
     track(`mode/${quick ? 'quick' : 'full'}`, quick ? 'ドパガキモード' : '36問', true);
     const diceLabels = dice.map(i => `${L.AXES[i].negLabel}/${L.AXES[i].posLabel}`);
     app.innerHTML = `
-      ${quick ? `<p class="dopa-banner"><b>ドパガキモード判定</b>ランダムな${L.QUICK_COUNT}問で無理やり決めました。絶対間違ってるぞ！！${diceLabels.length ? `<small>サイコロで決めた軸: ${diceLabels.join('、')}</small>` : ''}</p>` : ''}
-      <section class="result spell-card g-${t.group}" data-type="${r.type}">
+      ${quick ? `<p class="dopa-banner">${t('result.banner.quick', '<b>ドパガキモード判定</b>ランダムな{quickCount}問で無理やり決めました。絶対間違ってるぞ！！{diceNote}', { quickCount: L.QUICK_COUNT, diceNote: diceLabels.length ? t('result.banner.dice', '<small>サイコロで決めた軸: {axes}</small>', { axes: diceLabels.join(t('result.listSep', '、')) }) : '' })}</p>` : ''}
+      <section class="result spell-card g-${tp.group}" data-type="${r.type}">
         <p class="spell">${spellName(r.type)}<small>${r.type}</small></p>
         <div class="result-head">
-          <img class="card-img" src="img/chars/${c.id}.webp" alt="${esc(c.name)}のイラスト" width="200" height="250">
+          <img class="card-img" src="${ROOT}img/chars/${c.id}.webp" alt="${esc(t('result.cardImg.alt', '{name}のイラスト', { name: c.name }))}" width="200" height="250">
           <div class="result-main">
-            <p class="result-pre">あなたにいちばん近いのは</p>
+            <p class="result-pre">${esc(t('result.pre', 'あなたにいちばん近いのは'))}</p>
             <h1>${nameRuby(c)}</h1>
             <p class="catch">${esc(c.catch)}</p>
             ${matchBullets(sim, quick, r.spread)}
@@ -609,55 +637,55 @@ ${text.detail}`)}`;
         <div class="hero-actions">
           ${sharePanel(c, text)}
         </div>
-        ${accordion('acc-more', 'このキャラをもっと知る', '登場原作・タイプの説明・百科事典・週刊東方キャラクター', `
+        ${accordion('acc-more', t('result.more.heading', 'このキャラをもっと知る'), t('result.more.sub', '登場原作・タイプの説明・百科事典・週刊東方キャラクター'), `
           ${worksLine(c)}
-          <p class="type-blurb"><b>${r.type}「${t.name}」</b> ${t.blurb}</p>
-          <p class="more"><a href="${c.url}" target="_blank" rel="noopener">ピクシブ百科事典で「${esc(c.name)}」を読む</a></p>
+          <p class="type-blurb">${t('result.more.typeBlurb', '<b>{mbti}「{typeName}」</b> {blurb}', { mbti: r.type, typeName: esc(tp.name), blurb: esc(tp.blurb) })}</p>
+          <p class="more"><a href="${c.url}" target="_blank" rel="noopener">${t('result.more.pixiv', 'ピクシブ百科事典で「{name}」を読む', { name: esc(c.name) })}</a></p>
           ${garakutaLink(c)}`, '', true)}
       </section>
 
       <section class="panel plain">
-        <h2>あなたの8軸</h2>
-        <p class="legend"><span class="axis-dot user inline"></span>あなた <span class="axis-dot chara inline"></span>${esc(c.name)}${dice.length ? ` <span class="axis-dot user dice inline">${DICE_SVG}</span>サイコロで決めた軸` : ''}</p>
+        <h2>${esc(t('result.axes.heading', 'あなたの8軸'))}</h2>
+        <p class="legend"><span class="axis-dot user inline"></span>${esc(t('result.axes.legendUser', 'あなた'))} <span class="axis-dot chara inline"></span>${esc(c.name)}${dice.length ? ` <span class="axis-dot user dice inline">${DICE_SVG}</span>${esc(t('result.axes.legendDice', 'サイコロで決めた軸'))}` : ''}</p>
         <div class="axes">${axisRows(user, c.v, dice)}</div>
-        <p class="subtype">あなたのサブタイプ ${subTags(user) || '<span class="tag sub">中庸</span>'}</p>
-        ${quick ? `<p class="note">ドパガキモードでは、${L.QUICK_COUNT}問を毎回ランダムに選び、答えていない軸と「どちらでもない」と答えた軸をサイコロで決めています。</p>` : ''}
+        <p class="subtype">${esc(t('result.axes.subtype', 'あなたのサブタイプ'))} ${subTags(user) || `<span class="tag sub">${esc(t('result.axes.neutral', '中庸'))}</span>`}</p>
+        ${quick ? `<p class="note">${t('result.axes.noteQuick', 'ドパガキモードでは、{quickCount}問を毎回ランダムに選び、答えていない軸と「どちらでもない」と答えた軸をサイコロで決めています。', { quickCount: L.QUICK_COUNT })}</p>` : ''}
       </section>
 
       <section class="panel plain compat">
-        <h2>あなたと相性のいいキャラ</h2>
+        <h2>${esc(t('result.compat.heading', 'あなたと相性のいいキャラ'))}</h2>
         <div class="pair">
           <button type="button" class="pair-side" data-char="${c.id}">
             ${portrait(c)}
             <span class="pair-name">${esc(c.name)}</span>
-            <span class="pair-role">あなた</span>
+            <span class="pair-role">${esc(t('result.compat.you', 'あなた'))}</span>
           </button>
-          <div class="pair-link" aria-label="相性 ${L.similarity(good[0].d)}%">
+          <div class="pair-link" aria-label="${esc(t('result.compat.score', '相性 {sim}%', { sim: L.similarity(good[0].d) }))}">
             <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M0,42 C30,10 50,72 80,44 S120,10 140,40 S175,70 200,38"/></svg>
             <span class="pair-heart" aria-hidden="true">♥</span>
-            <span class="pair-score">相性 ${L.similarity(good[0].d)}%</span>
+            <span class="pair-score">${esc(t('result.compat.score', '相性 {sim}%', { sim: L.similarity(good[0].d) }))}</span>
           </div>
           <button type="button" class="pair-side" data-char="${good[0].c.id}">
             ${portrait(good[0].c)}
             <span class="pair-name">${esc(good[0].c.name)}</span>
-            <span class="pair-role">${good[0].c.mbti}・${esc(L.TYPES[good[0].c.mbti].name)}</span>
+            <span class="pair-role">${t('result.compat.pairRole', '{mbti}・{typeName}', { mbti: good[0].c.mbti, typeName: esc(L.TYPES[good[0].c.mbti].name) })}</span>
           </button>
         </div>
-        <p class="note">直観/感覚だけが同じで、外向/内向・思考/感情・計画/気ままとサブ4軸が反対のキャラほど相性が高くなります。似ている相手ではなく、足りないところを補い合う相手です。</p>
-        <p class="sub-head">ほかに相性のいいキャラ</p>
-        <div class="tiles small">${good.slice(1).map(mm => charTile(mm.c, `<span class="tile-sim">${mm.c.mbti}・相性${L.similarity(mm.d)}%</span>`)).join('')}</div>
+        <p class="note">${t('result.compat.note', '直観/感覚だけが同じで、外向/内向・思考/感情・計画/気ままとサブ4軸が反対のキャラほど相性が高くなります。似ている相手ではなく、足りないところを補い合う相手です。')}</p>
+        <p class="sub-head">${esc(t('result.compat.more', 'ほかに相性のいいキャラ'))}</p>
+        <div class="tiles small">${good.slice(1).map(mm => charTile(mm.c, `<span class="tile-sim">${t('result.compat.tileSim', '{mbti}・相性{sim}%', { mbti: mm.c.mbti, sim: L.similarity(mm.d) })}</span>`)).join('')}</div>
       </section>
 
-      ${accordion('acc-near', 'ほかの近いキャラ', `同じタイプ(${r.type})の仲間・タイプ違いで近い人`, `
+      ${accordion('acc-near', t('result.near.heading', 'ほかの近いキャラ'), t('result.near.sub', '同じタイプ({mbti})の仲間・タイプ違いで近い人', { mbti: r.type }), `
           ${mates.length ? `
-          <h3>同じタイプ(${r.type})の仲間</h3>
-          <div class="tiles small">${mates.map(mm => charTile(mm.c, `<span class="tile-sim">${L.similarity(mm.d)}%</span>`)).join('')}</div>` : ''}
-          <h3>タイプは違うけれど近いキャラ</h3>
-          <div class="tiles small">${near.map(mm => charTile(mm.c, `<span class="tile-sim">${mm.c.mbti}・${L.similarity(mm.d)}%</span>`)).join('')}</div>`, 'plain-acc')}
+          <h3>${esc(t('result.sameType', '同じタイプ({mbti})の仲間', { mbti: r.type }))}</h3>
+          <div class="tiles small">${mates.map(mm => charTile(mm.c, `<span class="tile-sim">${t('result.tileSim', '{sim}%', { sim: L.similarity(mm.d) })}</span>`)).join('')}</div>` : ''}
+          <h3>${esc(t('result.near.other', 'タイプは違うけれど近いキャラ'))}</h3>
+          <div class="tiles small">${near.map(mm => charTile(mm.c, `<span class="tile-sim">${t('result.tileSimType', '{mbti}・{sim}%', { mbti: mm.c.mbti, sim: L.similarity(mm.d) })}</span>`)).join('')}</div>`, 'plain-acc')}
 
       <div class="cta center">
-        ${quick ? '<button type="button" class="btn primary" data-act="start">ちゃんと診断する(36問)</button><button type="button" class="btn" data-act="start-quick">もう一回(質問も変わる)</button>' : '<button type="button" class="btn" data-act="start">もう一度診断する</button><button type="button" class="btn" data-act="start-quick">ドパガキモードで遊ぶ</button>'}
-        <a class="btn ghost" href="#/zukan">キャラ図鑑を見る</a>
+        ${quick ? `<button type="button" class="btn primary" data-act="start">${esc(t('result.doFull', 'ちゃんと診断する(36問)'))}</button><button type="button" class="btn" data-act="start-quick">${esc(t('result.againQuick', 'もう一回(質問も変わる)'))}</button>` : `<button type="button" class="btn" data-act="start">${esc(t('result.again', 'もう一度診断する'))}</button><button type="button" class="btn" data-act="start-quick">${esc(t('result.playQuick', 'ドパガキモードで遊ぶ'))}</button>`}
+        <a class="btn ghost" href="#/zukan">${esc(t('home.zukan', 'キャラ図鑑を見る'))}</a>
       </div>`;
     app.dataset.copy = JSON.stringify(text);
     app.dataset.shareId = c.id;
@@ -670,32 +698,32 @@ ${text.detail}`)}`;
   function viewShared(id) {
     const c = BY_ID.get(id);
     if (!c) { location.hash = '#/'; return; }
-    const t = L.TYPES[c.mbti];
+    const tp = L.TYPES[c.mbti];
     const mates = CHARS.filter(x => x.mbti === c.mbti && x.id !== c.id).slice(0, 8);
     app.innerHTML = `
-      <section class="result g-${t.group}">
-        <p class="eyebrow">シェアされた診断結果</p>
+      <section class="result g-${tp.group}">
+        <p class="eyebrow">${esc(t('shared.eyebrow', 'シェアされた診断結果'))}</p>
         ${charHead(c, c.mbti, `
-            <p class="result-pre">診断した人にいちばん近いのは</p>
+            <p class="result-pre">${esc(t('shared.pre', '診断した人にいちばん近いのは'))}</p>
             <h1>${nameRuby(c)}</h1>
             <p class="catch">${esc(c.catch)}</p>`, true)}
         ${traitTags(c)}
         ${worksLine(c)}
         <p class="desc">${esc(c.desc)}</p>
-        <p class="type-blurb"><b>${c.mbti}「${t.name}」</b> ${t.blurb}</p>
+        <p class="type-blurb">${t('result.more.typeBlurb', '<b>{mbti}「{typeName}」</b> {blurb}', { mbti: c.mbti, typeName: esc(tp.name), blurb: esc(tp.blurb) })}</p>
         <div class="axes">${axisRows(null, c.v)}</div>
-        <p class="more"><a href="${c.url}" target="_blank" rel="noopener">ピクシブ百科事典で「${esc(c.name)}」を読む</a></p>
+        <p class="more"><a href="${c.url}" target="_blank" rel="noopener">${t('result.more.pixiv', 'ピクシブ百科事典で「{name}」を読む', { name: esc(c.name) })}</a></p>
         ${garakutaLink(c)}
       </section>
       ${mates.length ? `
       <section class="panel">
-        <h2>同じタイプ(${c.mbti})の仲間</h2>
+        <h2>${esc(t('result.sameType', '同じタイプ({mbti})の仲間', { mbti: c.mbti }))}</h2>
         <div class="tiles">${mates.map(x => charTile(x)).join('')}</div>
       </section>` : ''}
       <div class="cta center">
-        <button type="button" class="btn primary" data-act="start" data-from="shared-bottom">自分も診断してみる(36問)</button>
-        <button type="button" class="btn" data-act="start-quick" data-from="shared-bottom">ドパガキモード(${L.QUICK_COUNT}問)</button>
-        <a class="btn ghost" href="#/zukan">キャラ図鑑を見る</a>
+        <button type="button" class="btn primary" data-act="start" data-from="shared-bottom">${esc(t('shared.cta.full', '自分も診断してみる(36問)'))}</button>
+        <button type="button" class="btn" data-act="start-quick" data-from="shared-bottom">${esc(t('shared.cta.quick', 'ドパガキモード({quickCount}問)', { quickCount: L.QUICK_COUNT }))}</button>
+        <a class="btn ghost" href="#/zukan">${esc(t('home.zukan', 'キャラ図鑑を見る'))}</a>
       </div>`;
   }
 
@@ -704,25 +732,25 @@ ${text.detail}`)}`;
     const groups = ['NT', 'NF', 'SJ', 'SP'];
     app.innerHTML = `
       <section class="zukan-head">
-        <p class="eyebrow">キャラ図鑑</p>
-        <h1>16タイプと${CHARS.length}人</h1>
-        <p class="lede">キャラをタップすると性格の紹介と8軸の位置が見られます。<span id="zukan-stats-note"></span></p>
-        <label class="search"><span class="sr">名前で探す</span><input type="search" id="zukan-q" placeholder="名前で探す(例: 霊夢)" autocomplete="off"></label>
+        <p class="eyebrow">${esc(t('zukan.eyebrow', 'キャラ図鑑'))}</p>
+        <h1>${esc(t('zukan.heading', '16タイプと{chars}人', { chars: CHARS.length }))}</h1>
+        <p class="lede">${t('zukan.lede', 'キャラをタップすると性格の紹介と8軸の位置が見られます。')}<span id="zukan-stats-note"></span></p>
+        <label class="search"><span class="sr">${esc(t('zukan.search.label', '名前で探す'))}</span><input type="search" id="zukan-q" placeholder="${esc(t('zukan.search.placeholder', '名前で探す(例: 霊夢)'))}" autocomplete="off"></label>
       </section>
       ${groups.map(g => `
         <section class="zgroup g-${g}">
           <h2 class="zgroup-title">${L.GROUPS[g].name}<small>${L.GROUPS[g].note}</small></h2>
-          ${L.TYPE_ORDER.filter(t => L.TYPES[t].group === g).map(t => {
-            const list = CHARS.filter(c => c.mbti === t);
+          ${L.TYPE_ORDER.filter(ty => L.TYPES[ty].group === g).map(ty => {
+            const list = CHARS.filter(c => c.mbti === ty);
             return `
-            <div class="ztype" data-type="${t}">
-              <div class="ztype-head">${typeBadge(t)}<span class="count">${list.length}人</span></div>
-              <p class="ztype-blurb">${L.TYPES[t].blurb}</p>
-              <div class="tiles">${list.map(c => charTile(c)).join('') || '<p class="note">このタイプのキャラはいません。</p>'}</div>
+            <div class="ztype" data-type="${ty}">
+              <div class="ztype-head">${typeBadge(ty)}<span class="count">${esc(t('zukan.count', '{n}人', { n: list.length }))}</span></div>
+              <p class="ztype-blurb">${L.TYPES[ty].blurb}</p>
+              <div class="tiles">${list.map(c => charTile(c)).join('') || `<p class="note">${esc(t('zukan.emptyType', 'このタイプのキャラはいません。'))}</p>`}</div>
             </div>`;
           }).join('')}
         </section>`).join('')}
-      <p class="note center" id="zukan-empty" hidden>見つかりませんでした。</p>`;
+      <p class="note center" id="zukan-empty" hidden>${esc(t('zukan.noResult', '見つかりませんでした。'))}</p>`;
     const input = document.getElementById('zukan-q');
     input.addEventListener('input', () => {
       const q = input.value.trim();
@@ -730,7 +758,7 @@ ${text.detail}`)}`;
       app.querySelectorAll('.ztype').forEach(sec => {
         let shown = 0;
         sec.querySelectorAll('.tile').forEach(tile => {
-          const hit = !q || BY_ID.get(tile.dataset.char).name.includes(q);
+          const hit = !q || BY_ID.get(tile.dataset.char).name.toLowerCase().includes(q.toLowerCase());
           tile.hidden = !hit;
           if (hit) shown += 1;
         });
@@ -747,10 +775,10 @@ ${text.detail}`)}`;
   function openDetail(id) {
     const c = BY_ID.get(id);
     if (!c) return;
-    const t = L.TYPES[c.mbti];
-    dialog.className = `detail g-${t.group}`;
+    const tp = L.TYPES[c.mbti];
+    dialog.className = `detail g-${tp.group}`;
     dialog.innerHTML = `
-      <button type="button" class="close" data-act="close" aria-label="閉じる">×</button>
+      <button type="button" class="close" data-act="close" aria-label="${esc(t('detail.close', '閉じる'))}">×</button>
       ${charHead(c, c.mbti, `
           <h2>${nameRuby(c)}</h2>
           <p class="catch">${esc(c.catch)}</p>`)}
@@ -759,7 +787,7 @@ ${text.detail}`)}`;
       <p class="desc">${esc(c.desc)}</p>
       ${pickLine(c.id)}
       <div class="axes">${axisRows(null, c.v)}</div>
-      <p class="more"><a href="${c.url}" target="_blank" rel="noopener">ピクシブ百科事典で読む</a> ／ <a href="#/c/${c.id}">このキャラのページ</a></p>
+      <p class="more"><a href="${c.url}" target="_blank" rel="noopener">${esc(t('result.more.pixivShort', 'ピクシブ百科事典で読む'))}</a>${esc(t('detail.linkSep', ' ／ '))}<a href="#/c/${c.id}">${esc(t('detail.page', 'このキャラのページ'))}</a></p>
       ${garakutaLink(c)}`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
@@ -783,6 +811,11 @@ ${text.detail}`)}`;
     window.scrollTo(0, 0);
   }
 
+  // 言語の切り替え(右上のセレクト)。ハッシュを引き継ぐ
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('.lang-select');
+    if (sel) location.href = sel.value + location.hash;
+  });
   document.addEventListener('click', e => {
     const choice = e.target.closest('.choice');
     if (choice) { answer(Number(choice.dataset.value)); return; }
@@ -811,8 +844,8 @@ ${text.detail}`)}`;
       case 'next': if (qIndex < M().count - 1) { qIndex += 1; viewQuiz(); } break;
       case 'close': dialog.close(); break;
       case 'updates': track('updates/open', '更新履歴を開く', true); openUpdates(); break;
-      case 'copy': copy(postText(JSON.parse(app.dataset.copy || '{"head":"","detail":""}'), app.dataset.shareId), '文章をコピーしました'); break;
-      case 'copy-link': track('share/link', 'リンクをコピー', true); copy(shareUrl(app.dataset.shareId), 'リンクをコピーしました'); break;
+      case 'copy': copy(postText(JSON.parse(app.dataset.copy || '{"head":"","detail":""}'), app.dataset.shareId), t('toast.copied', '文章をコピーしました')); break;
+      case 'copy-link': track('share/link', 'リンクをコピー', true); copy(shareUrl(app.dataset.shareId), t('toast.copiedLink', 'リンクをコピーしました')); break;
       case 'share-image': track('share/image', '画像を共有', true); shareImage(); break;
     }
   });
