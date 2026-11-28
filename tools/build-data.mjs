@@ -55,11 +55,15 @@ for (const c of out) {
   else seen.set(key, c.id);
 }
 
-fs.writeFileSync(path.join(root, 'docs/data.js'),
+const dataPath = path.join(root, 'docs/data.js');
+const dataSource =
   '// tools/build-data.mjs が生成。手で編集せず、tools/profiles か tools/overrides.json を直して再生成する。\n' +
   'window.TOHO_CHARS = ' + JSON.stringify(out, null, 1) + ';\n' +
   // 登場原作 → 販売・紹介ページ(Steam / 東方やおよろず商店 / KADOKAWA / BOOK☆WALKER / 一迅社)。tools/works.json
-  'window.TOHO_WORK_URLS = ' + JSON.stringify(Object.fromEntries(Object.entries(read('tools/works.json')).filter(([k]) => !k.startsWith('_')))) + ';\n', 'utf8');
+  'window.TOHO_WORK_URLS = ' + JSON.stringify(Object.fromEntries(Object.entries(read('tools/works.json')).filter(([k]) => !k.startsWith('_')))) + ';\n';
+if (!fs.existsSync(dataPath) || fs.readFileSync(dataPath, 'utf8').replace(/\r\n/g, '\n') !== dataSource) {
+  fs.writeFileSync(dataPath, dataSource, 'utf8');
+}
 
 const byType = {};
 for (const c of out) (byType[c.mbti] ||= []).push(c.name);

@@ -42,6 +42,15 @@
 .g-SJ { --g: var(--sj); --g-soft: var(--sj-soft); }
 .g-SP { --g: var(--sp); --g-soft: var(--sp-soft); }
 
+:root:lang(zh-Hans) {
+  --font-display: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-body: var(--font-display);
+}
+:root:lang(en) {
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -65,19 +74,28 @@ button { font: inherit; color: inherit; }
 
 /* ---- 枠 ---- */
 .top {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
   padding: 12px 16px; max-width: 880px; width: 100%; margin: 0 auto;
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; }
+.brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; }
 /* 狭い画面で折り返すときは「東方キャラ / 性格診断」の切れ目(<wbr>)だけで折る */
 .brand-text { word-break: keep-all; line-height: 1.25; }
 .brand-mark {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  flex: none;
   background: var(--accent); color: var(--accent-ink); font-weight: 900; font-size: 18px;
 }
 .top-nav { display: flex; align-items: center; flex: none; }
 .top-nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
 .top-nav a:hover { background: var(--surface-2); color: var(--ink); }
+.languages { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.languages a {
+  padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+  color: var(--ink-2); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.languages a:hover, .languages a[aria-current] { background: var(--surface-2); color: var(--ink); }
+.detail-languages { margin-top: 16px; }
+.locale-preview { font-weight: 700; }
 main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px 48px; outline: none; }
 .foot { max-width: 880px; width: 100%; margin: 0 auto; padding: 20px 16px 36px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 12px; line-height: 1.8; }
 .foot p + p { margin-top: 8px; }
@@ -104,6 +122,7 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
 .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
 .btn.ghost:hover { background: var(--surface-2); color: var(--ink); }
 .btn[disabled] { opacity: .4; cursor: default; }
+.btn[aria-disabled="true"] { opacity: .4; cursor: default; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
 /* ---- トップ ---- */
@@ -166,6 +185,7 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
 .result-head { display: flex; gap: 20px; align-items: center; margin: 10px 0 16px; }
 .card-img { flex: none; width: 170px; height: auto; border-radius: 16px; background: #fff; }
 .result-main { min-width: 0; }
+.result-main h1, .result-main h2 { overflow-wrap: anywhere; }
 .result-pre { color: var(--ink-2); font-size: 14px; margin-top: 10px; }
 .result-main h1 { font-size: clamp(26px, 6vw, 38px); font-weight: 900; }
 .result-main h2 { font-size: 24px; font-weight: 900; margin-top: 8px; }
@@ -190,7 +210,7 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
 /* 主属性。押せる作品リンク(.work.link)と見分けがつくよう、塗りはベージュにしてタイプ色は左の線だけ */
 .tag.strong { border: 0; border-left: 3px solid var(--g); border-radius: 4px; background: var(--surface-2); color: var(--ink); padding: 3px 10px 3px 9px; }
 /* 主属性のあとに並べるサブタイプ。主属性より一段控えめに、角の立った線だけの札にする */
-.tags-sub { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; } /* 「サブ」と札は途中で折り返さず、まとめて次の行へ */
+.tags-sub { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 4px; max-width: 100%; }
 .tags-sub-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink-2); opacity: .75; }
 .tag.sub { border-radius: 4px; background: transparent; color: var(--ink-2); padding: 2px 9px; }
 .desc { font-size: 16px; }
@@ -209,6 +229,8 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
 .axis { display: grid; grid-template-columns: 5.4em 1fr 5.4em; align-items: center; gap: 10px; }
 .axis-sub:nth-of-type(5) { margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .axis-label { font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+:root:lang(en) .axis { grid-template-columns: minmax(0, 6.5em) minmax(36px, 1fr) minmax(0, 6.5em); }
+:root:lang(en) .axis-label { white-space: normal; overflow-wrap: anywhere; }
 .axis-label.neg { text-align: right; }
 .axis-label.on { color: var(--ink); }
 .axis-label b { font-family: var(--font-display); font-weight: 900; color: var(--accent); }
@@ -291,6 +313,11 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
   .top { gap: 8px; }
   .top-nav a { padding: 8px 8px; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+}
+@media (max-width: 480px) {
+  :root:lang(en) .result-head .card-img { width: clamp(74px, 26vw, 120px); }
+  :root:lang(en) .result-main h1 { font-size: clamp(23px, 6.2vw, 30px); }
+  :root:lang(en) .result-main h2 { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -383,12 +410,12 @@ main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 8px 16px
 @media (prefers-color-scheme: dark) { :root { --thread: #ff6b8f; } }
 @media (prefers-reduced-motion: reduce) { .pair-heart { animation: none; } }
 @media (max-width: 640px) {
-  .pair-side { width: 112px; padding: 8px 6px 10px; }
-  .pair-side .portrait { width: 84px; }
+  .pair-side { flex: 0 1 112px; min-width: 0; padding: 8px 6px 10px; }
+  .pair-side .portrait { width: 84px; max-width: 100%; }
   .pair-name { font-size: 12px; }
   .pair-link { min-width: 56px; height: 80px; }
   .pair-heart { font-size: 28px; }
-  .pair-score { font-size: 11px; padding: 1px 8px; }
+  .pair-score { width: max-content; max-width: 100%; font-size: 11px; padding: 1px 5px; text-align: center; white-space: normal; }
 }
 
 /* ---- 設問のふりがな ---- */

@@ -16,6 +16,14 @@
 node tools/serve.mjs 4173
 ```
 
+## 中英文本地化样稿
+
+日本語、简体中文和 English 分别位于站点根目录、`/zh/` 和 `/en/`。启动本地服务器后可访问 [简中样稿](http://localhost:4173/zh/) 和 [英文样稿](http://localhost:4173/en/)，也可以直接打开 `docs/zh/index.html` 或 `docs/en/index.html` 做题。网站上的语言切换会保留答题进度和结果。
+
+样稿覆盖界面、全部 36 道题和 10 位角色的完整资料。图鉴仍包含全部 137 位角色，未完成的角色资料和作品名显示日文。界面文案在 `tools/i18n/messages.mjs`，题目、角色和作品译文在 `tools/i18n/content.mjs`。
+
+首次生成前运行 `npm install`。修改后运行 `npm run build`，重新生成 `docs/` 下的三语言入口、语言数据、分享页和无字预览图。用 `TOHO_SITE_URL` 指定发布基址，GitHub Pages 的项目站点需包含仓库路径。翻译齐全后使用 `npm run build -- --release`，构建会检查完整性，再生成可索引的语言入口。
+
 ## 测试原理
 
 - 根据外向／内向、直觉／感觉、思考／情感、计划／随性这 4 个基本维度确定 16 种类型中的一种。
@@ -54,13 +62,13 @@ node tools/serve.mjs 4173
 
 在结果页点击「結果をシェア」（分享结果），即可发布到 X、分享或保存图片，以及复制链接。
 
-- `s/<id>.html` 是各角色的分享页，包含 `og:image` 等 OGP 标签，打开后会跳转到 `#/c/<id>`。
-- `img/og/<id>.jpg` 是用于分享和 OGP 预览的 1200×630 简版图片。`img/og/<id>-full.jpg` 是带角色介绍的 1200×900 详版图片，`img/og/site.jpg` 用于首页。
-- 重新生成时，先运行 `node tools/build-share.mjs`，再运行 `powershell -ExecutionPolicy Bypass -File tools/og.ps1`。脚本优先使用 Zen Maru Gothic 字体，缺少该字体时使用 Yu Gothic UI。
+- 各语言的 `s/<id>.html` 和 `s/<id>-q.html` 提供社交预览文案，并跳转到对应语言的角色页。三种语言共用 `img/og/preview/` 下的 1200×630 无字配图。
+- 网站在浏览器中生成带当前语言文字的结果卡。简版为 1200×630，详版为 1200×900。直接从本地文件打开时，如果浏览器限制图片合成，分享面板会提供无字预览图。
+- 运行 `npm run build` 更新静态分享页和预览图。
 
 结果页也会显示「あなたと相性のいいキャラ」（与你合得来的角色）。直觉／感觉维度与你一致、其余 7 个维度中与你相反的维度越多，角色的排名就越靠前。实现见 `logic.js` 中的 `compat`。
 
-`docs/index.html` 加载的 CSS 和 JavaScript 文件带有 `?v=日期时间` 参数。GitHub Pages 会缓存 10 分钟，修改外观或交互后，请更新参数值，以免访客暂时看到旧版 CSS 或 JavaScript 的效果。
+站点构建会根据 CSS 和 JavaScript 文件内容更新缓存版本。修改界面或交互后，运行 `npm run build` 更新页面。
 
 角色姓名的读音和主要登场原作保存在 `tools/meta.json`。只给包含汉字的姓名标注读音。每位角色列出 2 至 4 部作品，首部为初登场作品。目前已无法入手的旧作（《灵异传》《封魔录》《幻想乡》《梦时空》《怪绮谈》）不收录。修改后运行 `node tools/build-data.mjs`，即可更新 `data.js`。
 
@@ -72,7 +80,7 @@ Zen Maru Gothic 字体由 `docs/fonts/` 直接提供，无需连接 Google Fonts
 
 ## 访问统计（GoatCounter）
 
-在 `docs/index.html` 的 `window.GOATCOUNTER_SITE` 中填入站点代码（`xxxx.goatcounter.com` 中的 `xxxx`）即可启用统计。留空时不会发送数据。统计功能不使用 Cookie。
+fork 默认关闭访问统计及角色命中率展示。构建时可通过 `TOHO_GOATCOUNTER_SITE` 指定自己的站点代码。展示命中率时，还要通过 `TOHO_STATS_PATH` 指定 `docs/` 下存放 fork 统计数据的相对路径。统计功能不使用 Cookie。
 
 - 页面访问包括 `/`、`/quiz`、`/quiz-quick`、`/result`、`/result-quick`、`/zukan` 和 `/c/<id>`。
 - 事件包括 `start/full|quick`、`result-char/<id>`、`result-type/<MBTI>`、`mode/full|quick`、`share/open|x|image|save|link`、`garakuta/<id>` 和 `work/<作品名>`。

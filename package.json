@@ -22,6 +22,7 @@
   },
   "private": true,
   "scripts": {
+    "build": "node tools/build-site.mjs",
     "data": "node tools/build-data.mjs",
     "share": "node tools/build-share.mjs",
     "webp": "node tools/webp.mjs",

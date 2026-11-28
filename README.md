@@ -16,6 +16,14 @@
 node tools/serve.mjs 4173
 ```
 
+## 多言語プレビュー
+
+日本語版は従来のトップ、簡体字中国語版は `/zh/`、英語版は `/en/` です。中国語版と英語版は `docs/zh/index.html` と `docs/en/index.html` からも遊べます。サイト上で言語を切り替えても、回答の途中経過と結果を引き継げます。
+
+プレビューでは画面、全36問、10人分のキャラクター紹介を翻訳しています。図鑑には全137人が掲載され、未翻訳の紹介や作品名には日本語を表示します。画面の文言は `tools/i18n/messages.mjs`、設問・キャラクター・作品の翻訳は `tools/i18n/content.mjs` にあります。
+
+初回は `npm install` を実行してください。`npm run build` で `docs/` のページ、言語データ、共有ページと画像を再生成します。公開先を変更する場合は、プロジェクトのパスを含む URL を `TOHO_SITE_URL` に指定してください。翻訳が揃ったら `npm run build -- --release` で網羅性を確認して公開用ページを生成できます。
+
 ## 仕組み
 
 - 基本4軸(外向/内向・直観/感覚・思考/感情・計画/気まま)で16タイプを決めます。
@@ -54,13 +62,13 @@ node tools/serve.mjs 4173
 
 結果ページの「結果をシェア」から、X への投稿・画像の共有/保存・リンクのコピーができます。
 
-- `s/<id>.html`: キャラごとの共有ページ。OGP タグ(`og:image` など)を持ち、開くと `#/c/<id>` に移動します。
-- `img/og/<id>.jpg`: 共有用の 1200×630 の画像(シンプル版。OGP にも使う)。`img/og/<id>-full.jpg` は紹介文入りの 1200×900 の詳細版、`img/og/site.jpg` はトップページ用です。
-- 作り直すときは `node tools/build-share.mjs` のあと `powershell -ExecutionPolicy Bypass -File tools/og.ps1` を実行します(フォントは Zen Maru Gothic、なければ Yu Gothic UI)。
+- 各言語の `s/<id>.html` と `s/<id>-q.html` は、その言語の共有プレビューを設定し、キャラのページへ移動します。OGP の画像には `img/og/preview/` の文字なし画像を共通で使います。
+- 保存用の画像は、選んだ言語の文言を入れてブラウザで作ります。シンプル版は 1200×630、詳細版は 1200×900 です。ローカルファイルを直接開いて画像生成が制限される場合は、文字なしのプレビュー画像を表示します。
+- 共有ページとプレビュー画像は `npm run build` で更新します。
 
 結果ページには「あなたと相性のいいキャラ」も出します。直観/感覚だけが同じで、ほかの7軸が反対のキャラほど上に来ます(`logic.js` の `compat`)。
 
-`docs/index.html` が読み込む CSS/JS には `?v=日時` を付けています。GitHub Pages は10分キャッシュするので、見た目や動きを変えたときはこの値を更新してください(更新しないと、しばらく古い CSS/JS で表示されます)。
+CSS/JS のキャッシュ用のバージョン値は内容に応じて生成します。画面や動きを変更したら `npm run build` でページを更新してください。
 
 キャラ名の読みと主な登場原作は `tools/meta.json` にあります(読みは漢字を含む名前だけ。作品は初登場を先頭に2〜4件。今は手に入らない旧作(靈異伝・封魔録・幻想郷・夢時空・怪綺談)は載せない)。直したら `node tools/build-data.mjs` で `data.js` に反映されます。
 
@@ -72,7 +80,7 @@ node tools/serve.mjs 4173
 
 ## 解析(GoatCounter)
 
-`docs/index.html` の `window.GOATCOUNTER_SITE` にサイトコード(`xxxx.goatcounter.com` の `xxxx`)を入れると計測が始まります(空のままなら何も送りません。cookie は使いません)。数えているもの: ページ(`/`, `/quiz`, `/quiz-quick`, `/result`, `/result-quick`, `/zukan`, `/c/<id>`)と、イベント(`start/full|quick`、`result-char/<id>`、`result-type/<MBTI>`、`mode/full|quick`、`share/open|x|image|save|link`、`garakuta/<id>`、`work/<作品名>`)。
+この fork では計測と診断結果の割合表示を初期設定で無効にしています。計測を使う場合は、ビルド時に `TOHO_GOATCOUNTER_SITE` に自身のサイトコードを指定します。割合表示を使う場合は、さらに `TOHO_STATS_PATH` に fork の集計ファイルの `docs/` からの相対パスを指定します。Cookie は使いません。計測対象はページ(`/`, `/quiz`, `/quiz-quick`, `/result`, `/result-quick`, `/zukan`, `/c/<id>`)とイベント(`start/full|quick`、`result-char/<id>`、`result-type/<MBTI>`、`mode/full|quick`、`share/open|x|image|save|link`、`garakuta/<id>`、`work/<作品名>`)です。
 
 ## ライセンス
 

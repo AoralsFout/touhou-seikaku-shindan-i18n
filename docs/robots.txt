@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nishikawa251.github.io/touhou-seikaku-shindan/sitemap.xml
+Sitemap: https://aoralsfout.github.io/touhou-seikaku-shindan-i18n/sitemap.xml
